@@ -1,62 +1,48 @@
 # Bingo Estrela
 
-Site para organizar e jogar bingo, feito em React + Vite.
+Site para organizar e jogar bingo com a família e os amigos, no papel ou no celular.
 
-- **Jogar bingo** — cartelas e sorteio no mesmo jogo, em três etapas: regras, cartelas e sorteio. Serve para papel, celular ou os dois juntos. Dá as estrelas pelo número da cartela e confere pelo número ou pelo QR Code.
-- **Sorteador** — só o sorteio: globo ou saco, painel com os números, automático, telão e dicas de bordões para quem canta. De 30 a 90 bolas.
-- **Gerador de cartelas** — só as cartelas, para imprimir em A4 ou abrir no celular por QR Code.
-- **Marcador** — guarda e marca cartelas de qualquer bingo: por QR Code, por foto (lê os números e você confere) ou digitando. Quem joga escolhe cor, fundo, ordem dos números e carimbo.
+**[Abrir o site](https://iriedson.github.io/bingo_estrela/)**
 
-Jogar bingo e Sorteador têm as opções Bingo clássico e Bingo Estrela; no Gerador, Bingo Estrela é uma opção de marcar. Cada um guarda os próprios dados. Para criar outro tipo de bingo, comece por `KINDS` em `src/lib/options.js`.
+## O que dá para fazer
 
-## Publicar no GitHub Pages
+- **Jogar bingo:** crie as cartelas, sorteie os números e confira quem ganhou, tudo no mesmo jogo.
+- **Sorteador:** para quem já tem as cartelas. Sorteia de 30 a 90 bolas, com painel, telão, histórico e os bordões do bingo.
+- **Gerador de cartelas:** crie cartelas diferentes para imprimir ou abrir no celular.
+- **Marcador:** guarde e marque no celular a sua cartela, de qualquer bingo. Ela entra por QR Code, por foto ou digitando os números.
 
-1. No repositório, abra **Settings › Pages** e, em _Source_, escolha **GitHub Actions**.
-2. A cada envio para a branch `main`, o GitHub monta e publica o site sozinho (aba _Actions_).
-   O endereço fica `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
+Além do bingo clássico, tem o **Bingo Estrela**: algumas bolas trazem uma missão, e quem cumpre ganha uma estrela para marcar o número que quiser.
 
-Link para os convidados entrarem direto no jogo: o mesmo endereço terminando em `#jogar`.
+Não precisa de cadastro. As cartelas e os jogos ficam salvos no próprio aparelho.
 
-## Jogo online (versão futura)
+## Rodar no seu computador
 
-O site publicado funciona sem servidor: cada pessoa entra pelo código e marca a própria cartela. O número na tela e a repescagem aparecem como "Em breve".
-
-O código do modo online já está em `src/lib/live/` e usa o Supabase. Ele só liga quando `public/config.js` é preenchido.
-
-## Leitura de cartela por foto
-
-- A leitura acontece no aparelho: o site endireita a foto, encontra a grade e lê casa por casa (Tesseract.js, carregado só quando precisa). Funciona melhor com uma cartela por foto, reta e iluminada. Sempre há a tela de conferência antes de salvar.
-- Para cartelas geradas aqui, o QR Code é o caminho 100% certo.
-
-## Rodar no computador (opcional)
-
-Precisa do Node.js 22.12 ou mais novo.
+Você precisa do [Git](https://git-scm.com) e do [Node.js](https://nodejs.org) 22.13 ou mais novo.
 
 ```bash
+git clone https://github.com/iriedson/bingo_estrela.git
+cd bingo_estrela
 npm install
-npm run dev      # abre em http://localhost:5173
-npm run build    # gera a pasta dist/
+npm run dev
 ```
 
-## Estrutura
+Depois, abra http://localhost:5173 no navegador.
 
+## Contribuir
+
+O site é feito em React com Vite. O código fica em `src/`:
+
+- `pages/`: uma tela por seção
+- `components/`: cartela, sorteio, janelas e outras partes das telas
+- `lib/`: regras do bingo, cartelas, sorteio e leitura de foto
+- `styles/`: estilos, um arquivo por parte do site
+
+Antes de enviar uma mudança, rode:
+
+```bash
+npm run format
+npm run lint
+npm run build
 ```
-index.html            página base do site
-public/config.js      configuração do Supabase
-src/App.jsx           menu e rotas (#bingo, #sorteador, #gerador, #marcador, #jogar, #marcar)
-src/pages/            uma tela por seção
-src/components/       cartela, janelas, painel de sorteio, globo e saco, ajuda
-src/styles/           estilos, um arquivo por parte do site
-src/assets/           estrelas do fundo
-src/lib/options.js    tipos de bingo, jeitos de ganhar, cores e missões
-src/lib/cards.js      geração e conferência das cartelas
-src/lib/balls.js      bolas e estrelas de um sorteio
-src/lib/draw.js       ações do sorteio, com o automático em auto.js
-src/lib/codes.js      códigos do jogo e das estrelas
-src/lib/calls.js      bordões do bingo
-src/lib/mycards.js    cartelas guardadas no aparelho
-src/lib/store.js      estado salvo no aparelho
-src/lib/qr.js         geração e leitura de QR Code
-src/lib/ocr/          leitura de cartelas por foto
-src/lib/live/         jogo ao vivo (Supabase): organizador e jogador
-```
+
+O `format` arruma o código no padrão do projeto, o `lint` procura problemas e o `build` confere se o site monta.
