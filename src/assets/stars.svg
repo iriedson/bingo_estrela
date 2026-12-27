@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" fill="#fff">
+    <defs>
+        <path id="s" d="M0-20 5.9-8.1 19-6.2 9.5 3.1 11.8 16.2 0 10-11.8 16.2-9.5 3.1-19-6.2-5.9-8.1Z" />
+    </defs>
+    <use href="#s" transform="translate(70 52) rotate(-12) scale(0.7)" opacity="0.072" />
+    <use href="#s" transform="translate(205 20) rotate(18) scale(0.4)" opacity="0.096" />
+    <use href="#s" transform="translate(330 58) rotate(8) scale(1)" opacity="0.06" />
+    <use href="#s" transform="translate(470 24) rotate(-20) scale(0.5)" opacity="0.09" />
+    <use href="#s" transform="translate(610 56) rotate(14) scale(0.75)" opacity="0.072" />
+    <use href="#s" transform="translate(715 18) rotate(-8) scale(0.35)" opacity="0.102" />
+    <use href="#s" transform="translate(40 175) rotate(20) scale(1.1)" opacity="0.054" />
+    <use href="#s" transform="translate(160 262) rotate(-15) scale(0.6)" opacity="0.078" />
+    <use href="#s" transform="translate(300 170) rotate(10) scale(0.45)" opacity="0.09" />
+    <use href="#s" transform="translate(395 235) rotate(-18) scale(1.9)" opacity="0.054" />
+    <use href="#s" transform="translate(545 165) rotate(12) scale(0.8)" opacity="0.072" />
+    <use href="#s" transform="translate(660 262) rotate(-10) scale(1.45)" opacity="0.06" />
+    <use href="#s" transform="translate(505 300) rotate(22) scale(0.4)" opacity="0.096" />
+    <use href="#s" transform="translate(255 308) rotate(8) scale(0.9)" opacity="0.06" />
+    <use href="#s" transform="translate(735 150) rotate(20) scale(0.5)" opacity="0.09" />
+    <use href="#s" transform="translate(70 300) rotate(-6) scale(0.4)" opacity="0.09" />
+</svg>

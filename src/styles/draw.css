@@ -1,0 +1,275 @@
+.draw {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+    background: var(--panel);
+    border-radius: 18px;
+    padding: 18px 22px;
+}
+
+@media (max-width: 600px) {
+    .draw {
+        grid-template-columns: 1fr 1fr;
+        justify-items: center;
+        gap: 12px;
+        padding: 14px;
+    }
+    .draw .last {
+        grid-column: 1/-1;
+        text-align: center;
+    }
+}
+
+.big {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    background: radial-gradient(circle at 35% 30%, #fff 0 28%, #f1e3e3 72%);
+    color: #1b1414;
+    box-shadow:
+        inset 0 -8px 0 rgba(0, 0, 0, 0.1),
+        0 8px 18px rgba(0, 0, 0, 0.18);
+    flex: none;
+}
+
+.big b {
+    display: block;
+    font: 400 36px/1 'Lilita One';
+    color: var(--red);
+}
+
+.big span {
+    font: 800 50px/1 Rubik;
+}
+
+.big.st {
+    background: radial-gradient(circle at 35% 30%, #fff3c4 0 22%, #ffc43d 72%);
+}
+
+.big.st svg {
+    width: 58px;
+    height: 58px;
+    fill: var(--red);
+    display: block;
+    margin: 0 auto;
+}
+
+.big.st span {
+    font: 400 22px/1 'Lilita One';
+    color: #5a3a00;
+}
+
+.big.pop {
+    animation: pop 0.35s ease-out;
+}
+
+.last {
+    font-size: 15px;
+    color: var(--mut);
+    display: grid;
+    gap: 6px;
+}
+
+.last b {
+    color: var(--ink);
+}
+
+.autobar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    background: var(--panel);
+    border-radius: 14px;
+    padding: 10px 12px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: 34px repeat(var(--per), minmax(0, 1fr));
+    gap: 4px;
+    min-width: calc(34px + var(--per) * 33px);
+}
+
+.board .h {
+    font: 400 22px/1 'Lilita One';
+    color: var(--red);
+    display: grid;
+    place-items: center;
+}
+
+.board button {
+    min-height: 36px;
+    padding: 0;
+    border-radius: 8px;
+    border: 1.5px solid var(--line);
+    font: 700 15px Rubik;
+    background: var(--bg);
+    color: var(--mut);
+}
+
+.board button.on {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+}
+
+.board button.new {
+    background: var(--yel);
+    border-color: var(--yel);
+    color: #2a1a00;
+}
+
+.board button.s {
+    border-style: dashed;
+}
+
+.board button.s.on {
+    background: #ffe7a3;
+    border: 1.5px solid #e2a400;
+    color: #5a3a00;
+}
+
+.board.huge {
+    gap: 6px;
+    min-width: calc(40px + var(--per) * 40px);
+}
+
+.board.huge button {
+    min-height: min(6.2vh, 64px);
+    font-size: clamp(16px, 2.4vw, 30px);
+    border-width: 2px;
+}
+
+.board.huge .h {
+    font-size: clamp(26px, 3.4vw, 44px);
+}
+
+.win {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.win li {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--panel);
+}
+
+.win li.ok {
+    background: var(--yel);
+    color: #2a1a00;
+    font-weight: 700;
+}
+
+.verdict {
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-weight: 700;
+}
+
+.verdict.ok {
+    background: var(--yel);
+    color: #2a1a00;
+    font: 400 28px/1.1 'Lilita One';
+}
+
+.verdict small {
+    font: 700 16px Rubik;
+}
+
+.verdict.bad {
+    background: color-mix(in srgb, var(--red) 14%, var(--bg));
+    color: var(--red);
+}
+
+.chkcard {
+    width: min(300px, 100%);
+    margin: 0 auto;
+}
+
+.verdict.no {
+    background: var(--panel);
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-size: 13px;
+    color: var(--mut);
+}
+
+.legend i {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    vertical-align: -2px;
+    margin-right: 6px;
+    border: 2px solid;
+}
+
+.sg {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.sg.gen {
+    grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
+}
+
+@media (max-width: 920px) {
+    .sg,
+    .sg.gen {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.col {
+    display: grid;
+    gap: 18px;
+    align-content: start;
+}
+
+.gtop {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.gtop b {
+    font: 400 30px 'Lilita One';
+    color: var(--red);
+}
+
+.gtop .seg {
+    width: 260px;
+}
+
+.shaker {
+    width: 170px;
+    aspect-ratio: 200/220;
+    display: block;
+    cursor: grab;
+    touch-action: none;
+}
+
+.shaker:active {
+    cursor: grabbing;
+}

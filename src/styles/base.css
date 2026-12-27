@@ -1,0 +1,421 @@
+:root {
+    color-scheme: light dark;
+    --bg: light-dark(#ffffff, #17100f);
+    --ink: light-dark(#221616, #f7eeee);
+    --mut: light-dark(#6e5b5b, #bfaeae);
+    --line: light-dark(#efdfdf, #3b2b2a);
+    --panel: light-dark(#fff3f1, #231816);
+    --red: #d7263d;
+    --yel: #ffc43d;
+    --c: #d7263d;
+}
+
+:root[data-theme='light'] {
+    color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font:
+        16px/1.5 Rubik,
+        system-ui,
+        sans-serif;
+    overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Lilita One', Rubik, sans-serif;
+    font-weight: 400;
+    line-height: 1.05;
+    margin: 0;
+}
+
+p {
+    margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+:root {
+    --h: 46px;
+}
+
+button,
+.btn {
+    cursor: pointer;
+    min-height: var(--h);
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    padding: 3px 16px;
+    font-size: 16px;
+    line-height: 1.1;
+    font-weight: 700;
+}
+
+.btn {
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.btn input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+}
+
+button.cta {
+    min-height: 60px;
+    font: 400 28px/1 'Lilita One';
+    width: 100%;
+    border-radius: 16px;
+}
+
+/* botões lado a lado, sempre com a mesma largura */
+
+.bar {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 8px;
+}
+
+@media (max-width: 600px) {
+    .bar {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .bar > :last-child:nth-child(odd) {
+        grid-column: 1/-1;
+    }
+    .bar > button {
+        padding-inline: 8px;
+    }
+    .ph > .bar {
+        width: 100%;
+    }
+}
+
+.join2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+}
+
+button:disabled,
+input:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+:focus-visible {
+    outline: 3px solid var(--yel);
+    outline-offset: 2px;
+}
+
+button.pri {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+}
+
+button.yel {
+    background: var(--yel);
+    border-color: var(--yel);
+    color: #2a1a00;
+}
+
+button.danger {
+    color: var(--red);
+}
+
+button.link {
+    border: 0;
+    background: none;
+    color: var(--mut);
+    text-decoration: underline;
+    font-weight: 500;
+    padding: 8px;
+}
+
+.wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.scroll {
+    overflow-x: auto;
+}
+
+.tl {
+    color: var(--red);
+    font-weight: 600;
+}
+
+.small {
+    font-size: 14px;
+    color: var(--mut);
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.seg {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 8px;
+}
+
+.seg.many {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+}
+
+.seg button {
+    padding-inline: 8px;
+}
+
+.seg button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+}
+
+.f {
+    display: grid;
+    gap: 5px;
+}
+
+.f > span {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--mut);
+}
+
+.inp,
+.f input,
+.f select {
+    min-height: var(--h);
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    padding: 8px 12px;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    width: 100%;
+}
+
+.chk {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    min-height: 44px;
+}
+
+.chk input {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--red);
+    flex: none;
+}
+
+.sw {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 36px);
+    gap: 8px;
+}
+
+.stamps .sw {
+    grid-template-columns: repeat(8, minmax(0, 36px));
+    width: 100%;
+    justify-content: center;
+}
+
+.sw button {
+    aspect-ratio: 1;
+    min-height: 0;
+    padding: 0;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    box-shadow: 0 0 0 2px var(--bg) inset;
+}
+
+.sw button[aria-pressed='true'] {
+    border-color: var(--ink);
+}
+
+.pill {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--panel);
+    color: var(--ink);
+    white-space: nowrap;
+}
+
+.pill::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #9ca3af;
+    flex: none;
+}
+
+.pill.on::before {
+    background: #16a34a;
+}
+
+.pill.wait::before {
+    background: #f59e0b;
+}
+
+.badge {
+    display: inline-block;
+    background: var(--yel);
+    color: #2a1a00;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 14px;
+}
+
+.badge.no {
+    background: var(--panel);
+    color: var(--ink);
+}
+
+.badge.win {
+    background: var(--red);
+    color: #fff;
+    animation: pop 0.35s;
+}
+
+.err {
+    color: var(--red);
+    font-weight: 700;
+    min-height: 1em;
+}
+
+.empty {
+    text-align: center;
+    padding: 18px;
+    border: 2px dashed var(--line);
+    border-radius: 16px;
+    color: var(--mut);
+}
+
+.box {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+}
+
+.panel {
+    background: var(--panel);
+    border-radius: 18px;
+    padding: 20px;
+    display: grid;
+    gap: 14px;
+    align-content: start;
+}
+
+.panel.w {
+    background: var(--bg);
+    border: 2px solid var(--line);
+}
+
+.panel h2 {
+    font-size: 26px;
+}
+
+.panel h3 {
+    font-size: 22px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@keyframes pop {
+    from {
+        transform: scale(0.6) rotate(-25deg);
+        opacity: 0;
+    }
+    to {
+        transform: none;
+        opacity: 1;
+    }
+}
+
+@keyframes rise {
+    from {
+        transform: translateY(24px);
+        opacity: 0;
+    }
+    to {
+        transform: none;
+        opacity: 1;
+    }
+}
+
+@keyframes shrink {
+    from {
+        transform: scaleX(1);
+    }
+    to {
+        transform: scaleX(0);
+    }
+}
+
+@keyframes sp {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

@@ -1,0 +1,168 @@
+.round {
+    min-height: 40px;
+    width: 40px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    background: transparent;
+    color: #fff;
+    flex: none;
+}
+
+.solo-top h1 {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.play.all,
+.play.all + * {
+    max-width: 1240px;
+}
+
+.play {
+    padding-inline: 20px;
+    width: 100%;
+}
+
+.mygrid {
+    display: grid;
+    gap: 18px;
+}
+
+.play.all .mygrid {
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    align-items: start;
+}
+
+.lockw {
+    position: relative;
+}
+
+.mst {
+    display: flex;
+    justify-content: center;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 2px;
+}
+
+.tabs button {
+    flex: 1 0 auto;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tabs button[aria-pressed='true'] {
+    background: var(--tc, var(--red));
+    border-color: var(--tc, var(--red));
+    color: #fff;
+}
+
+.thumbc {
+    cursor: pointer;
+}
+
+.preview {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--bg);
+    padding-block: 4px 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.preview .card {
+    width: min(210px, 64%);
+    margin: 0 auto;
+}
+
+.seg button {
+    padding-inline: 4px;
+}
+
+@media (max-width: 430px) {
+    .seg button {
+        font-size: 14px;
+    }
+}
+
+.n.done {
+    border-color: #e2a400;
+    box-shadow: 0 0 0 calc(var(--u) * 0.7) #ffc43d;
+}
+
+.pp-creme {
+    background: #fff6dc;
+}
+
+.pp-bolinhas {
+    background:
+        radial-gradient(
+                circle,
+                color-mix(in srgb, var(--c) 26%, #fff) 26%,
+                transparent 28%
+            )
+            0 0/20px 20px,
+        color-mix(in srgb, var(--c) 7%, #fff);
+}
+
+.pp-listras {
+    background: repeating-linear-gradient(
+        45deg,
+        color-mix(in srgb, var(--c) 18%, #fff) 0 9px,
+        color-mix(in srgb, var(--c) 5%, #fff) 9px 18px
+    );
+}
+
+.pp-xadrez {
+    --q: color-mix(in srgb, var(--c) 15%, transparent);
+    background:
+        linear-gradient(var(--q) 50%, transparent 50%) 0 0/24px 24px,
+        linear-gradient(90deg, var(--q) 50%, transparent 50%) 0 0/24px 24px,
+        #fff;
+}
+
+.pp-degrade {
+    background: linear-gradient(
+        160deg,
+        color-mix(in srgb, var(--c) 8%, #fff),
+        color-mix(in srgb, var(--c) 48%, #fff)
+    );
+}
+
+.card[class*='pp-']:not(.pp-liso):not(.pp-creme) :is(.rl, .cf) {
+    background: rgba(255, 255, 255, 0.88);
+    border-radius: 8px;
+    padding: 4px 8px;
+    margin-top: 6px;
+}
+
+.card[class*='pp-']:not(.pp-liso):not(.pp-creme) .ct {
+    background: rgba(255, 255, 255, 0.88);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    padding: 6px;
+}
+
+.ce-redonda :is(.n, .fr) {
+    border-radius: 50%;
+}
+
+.fo-grande :is(.n) {
+    font-size: calc(var(--u) * var(--fs, 8.4) * 1.2);
+}
+
+.fo-divertida .n {
+    font-family: 'Lilita One', sans-serif;
+    font-weight: 400;
+    font-size: calc(var(--u) * var(--fs, 8.4) * 1.15);
+}

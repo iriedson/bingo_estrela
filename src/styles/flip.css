@@ -1,0 +1,78 @@
+.flip {
+    perspective: 1200px;
+}
+
+.flip .in {
+    position: relative;
+    transition: transform 0.5s;
+    transform-style: preserve-3d;
+}
+
+.flip.on .in {
+    transform: rotateY(180deg);
+}
+
+.flip .face {
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.flip .back {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+    background: #fff;
+    color: #1b1414;
+    border: 3px solid var(--c);
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 8px;
+    padding: 14px;
+    text-align: center;
+}
+
+.flip .back .q {
+    width: min(78%, 230px);
+    aspect-ratio: 1;
+}
+
+.flip .back .q svg {
+    width: 100%;
+    height: 100%;
+}
+
+.flip .back b {
+    font: 400 22px 'Lilita One';
+    color: var(--c);
+}
+
+.flip .back span {
+    font-size: 13px;
+    color: #6a5757;
+}
+
+.flip .ct {
+    padding-inline: 30px;
+}
+
+.pill.plain::before {
+    display: none;
+}
+
+.qrbtn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 2;
+    min-height: 34px;
+    min-width: 34px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #1b1414;
+    border: 2px solid color-mix(in srgb, var(--c) 40%, #fff);
+}

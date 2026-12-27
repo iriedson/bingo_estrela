@@ -1,0 +1,67 @@
+.telao {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: var(--red);
+    color: #fff;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    padding: 18px;
+    gap: 14px;
+    overflow: auto;
+}
+
+.telao .tt {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.telao .tt h2 {
+    font-size: clamp(26px, 4vw, 44px);
+}
+
+.telao .body {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+}
+
+@media (max-width: 800px) {
+    .telao .body {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+}
+
+.telao .side {
+    display: grid;
+    gap: 16px;
+    justify-items: center;
+}
+
+.telao .shaker {
+    width: min(28vw, 34vh, 300px);
+}
+
+.telao .big {
+    width: min(26vw, 36vh, 300px);
+    height: min(26vw, 36vh, 300px);
+}
+
+.telao .big b {
+    font-size: min(7vw, 9vh, 76px);
+}
+
+.telao .big span {
+    font-size: min(10vw, 14vh, 110px);
+}
+
+.telao .board {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 14px;
+    border-radius: 20px;
+}

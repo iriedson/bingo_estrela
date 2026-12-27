@@ -1,0 +1,241 @@
+.howto {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+}
+
+.howto div {
+    background: var(--panel);
+    border-radius: 18px;
+    padding: 16px;
+}
+
+.howto b {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 400 22px/1.1 'Lilita One';
+    margin-bottom: 6px;
+}
+
+.howto b i {
+    font-style: normal;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--red);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    flex: none;
+}
+
+.howto p {
+    font-size: 15px;
+    color: var(--mut);
+}
+
+.mkgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+    align-items: start;
+}
+
+.mkc.wide {
+    grid-column: span 2;
+}
+
+@media (max-width: 640px) {
+    .mkc.wide {
+        grid-column: auto;
+    }
+}
+
+.mkc .card {
+    border-width: 4px;
+}
+
+.mkc .st {
+    display: grid;
+    gap: 8px;
+}
+
+.mkc {
+    display: grid;
+    gap: 8px;
+}
+
+.addopts {
+    display: grid;
+    gap: 10px;
+}
+
+.addopt {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    text-align: start;
+    padding: 14px;
+    border-radius: 16px;
+    font-weight: 400;
+    width: 100%;
+    position: relative;
+}
+
+.addopt .icn {
+    width: 56px;
+    height: 56px;
+    font-size: 26px;
+}
+
+.addopt b {
+    display: block;
+    font-size: 18px;
+}
+
+.addopt span {
+    font-size: 14px;
+    color: var(--mut);
+}
+
+.addopt input[type='file'] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+}
+
+.scan-img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 14px;
+    background: var(--panel);
+}
+
+.spin {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 5px solid var(--line);
+    border-top-color: var(--red);
+    animation: sp 1s linear infinite;
+    margin: 8px auto;
+}
+
+.cropw {
+    position: relative;
+    user-select: none;
+    touch-action: none;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #000;
+}
+
+.cropw img {
+    display: block;
+    width: 100%;
+    max-height: 52vh;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.cropw .fr2 {
+    position: absolute;
+    border: 3px solid var(--yel);
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+}
+
+.cropw .hd {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border-radius: 50%;
+    background: var(--yel);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    touch-action: none;
+    cursor: grab;
+}
+
+.rvg {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: 4px;
+}
+
+.rvg .h {
+    font: 400 18px/1 'Lilita One';
+    color: var(--red);
+    text-align: center;
+    padding: 4px 0;
+}
+
+.rvg input {
+    width: 100%;
+    min-height: 44px;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    text-align: center;
+    font: 800 18px Rubik;
+    background: var(--bg);
+    color: var(--ink);
+    padding: 0;
+}
+
+.rvg input.u {
+    border-color: #e2a400;
+    background: light-dark(#fff8e1, #2b2110);
+}
+
+.rvg input.d {
+    border-color: var(--red);
+    background: light-dark(#ffe4e6, #3a1418);
+}
+
+.rvg button.frb {
+    min-height: 44px;
+    padding: 0;
+    border-radius: 10px;
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+    font-size: 18px;
+}
+
+.video {
+    width: 100%;
+    border-radius: 14px;
+    background: #000;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+}
+
+.legend .unsure {
+    border-color: #e2a400;
+    background: #fff8e1;
+}
+
+.legend .repeated {
+    border-color: var(--red);
+    background: #ffe4e6;
+}
+
+.cropbox {
+    text-align: center;
+}
+
+.cropbox .cropw {
+    display: inline-block;
+}
+
+.cropbox img {
+    width: auto;
+    max-width: 100%;
+}

@@ -1,0 +1,93 @@
+#cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.pg {
+    display: contents;
+}
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 9mm;
+    }
+    body {
+        background: #fff;
+    }
+    .noprint,
+    .top,
+    .nav,
+    .toasts,
+    .modal,
+    .sheetbg {
+        display: none !important;
+    }
+    .printarea {
+        display: block !important;
+        padding: 0;
+        max-width: none;
+        margin: 0;
+    }
+    .sg {
+        display: block !important;
+    }
+    main.wrap {
+        padding: 0 !important;
+        max-width: none !important;
+    }
+    #cards {
+        display: block;
+    }
+    .pg {
+        display: grid;
+        grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+        grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
+        gap: 7mm;
+        height: 278mm;
+        break-after: page;
+        page-break-after: always;
+        justify-items: center;
+    }
+    .pg:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+    .bingo {
+        display: block !important;
+    }
+    .flip .back,
+    .qrbtn {
+        display: none !important;
+    }
+    .flip .in {
+        transform: none !important;
+    }
+    .flip,
+    .flip .in {
+        height: 100%;
+        width: 100%;
+    }
+    .card {
+        --u: 1cqmin;
+        container-type: size;
+        box-shadow: none;
+        height: 100%;
+        width: 100%;
+        max-width: calc(278mm / var(--rows) * 0.74);
+        margin: 0 auto;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .g {
+        grid-template-rows: 0.8fr repeat(5, 1fr);
+    }
+    .n,
+    .fr {
+        aspect-ratio: auto;
+    }
+    .ct b {
+        font-size: calc(var(--u) * 8);
+    }
+}

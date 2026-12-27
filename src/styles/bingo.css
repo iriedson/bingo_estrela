@@ -1,0 +1,308 @@
+.bingo {
+    display: grid;
+    gap: 20px;
+    padding-bottom: 30px;
+}
+
+.bingo .ow {
+    padding-top: 0;
+    width: 100%;
+}
+
+.bingo .col {
+    align-content: start;
+}
+
+.mh {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding-top: 24px;
+}
+
+.mh h1 {
+    font-size: clamp(28px, 4vw, 42px);
+}
+
+.mh p {
+    color: var(--mut);
+    margin-top: 4px;
+}
+
+.steps {
+    list-style: none;
+    margin: 0;
+    padding: 5px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 4px;
+    background: var(--panel);
+    border-radius: 16px;
+}
+
+.steps button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-color: transparent;
+    background: transparent;
+    padding-inline: 14px;
+}
+
+.steps i {
+    font: 400 15px/26px 'Lilita One';
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--line);
+    flex: none;
+}
+
+.steps [aria-current] {
+    background: var(--red);
+    color: #fff;
+}
+
+.steps [aria-current] i {
+    background: #fff;
+    color: var(--red);
+}
+
+@media (max-width: 600px) {
+    .mh .bar,
+    .steps {
+        width: 100%;
+    }
+    .steps button {
+        padding-inline: 4px;
+        gap: 6px;
+    }
+}
+
+.icn.off {
+    filter: grayscale(1);
+    opacity: 0.6;
+}
+
+.last {
+    min-width: 0;
+    width: 100%;
+}
+
+.last p {
+    min-height: 1.5em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cnt span + span::before {
+    content: ' · ';
+}
+
+.tipslot {
+    height: 52px;
+}
+
+.tip {
+    background: var(--yel);
+    color: #2a1a00;
+    border-radius: 12px;
+    padding: 2px 12px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    animation: rise 0.25s ease-out;
+    text-align: center;
+}
+
+.tip b {
+    font: 400 18px/1.15 'Lilita One';
+    color: inherit;
+}
+
+.telao .tipslot {
+    height: 96px;
+    margin-top: 12px;
+}
+
+.telao .tip b {
+    font-size: clamp(22px, 2.6vw, 36px);
+}
+
+@media (max-width: 600px) {
+    .telao .tt .bar {
+        width: 100%;
+    }
+}
+
+.telao .box {
+    width: 100%;
+}
+
+.gnums {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+    gap: 6px;
+    max-height: 220px;
+    overflow: auto;
+    padding: 2px;
+}
+
+.gnums button {
+    padding: 2px;
+    min-height: 44px;
+}
+
+.gnums small {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gnums .got {
+    background: var(--yel);
+    border-color: #e2a400;
+    color: #2a1a00;
+}
+
+.gnums .sel {
+    box-shadow: 0 0 0 2px var(--ink);
+}
+
+.gcode {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    background: var(--yel);
+    color: #2a1a00;
+    border-radius: 14px;
+    padding: 10px 12px 10px 16px;
+}
+
+.gcode small {
+    display: block;
+    font-weight: 600;
+}
+
+.gcode b {
+    font: 400 36px/1 'Lilita One';
+    letter-spacing: 0.12em;
+}
+
+.gmin {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.win li {
+    padding: 0;
+}
+
+.win li button {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: none;
+    border-color: transparent;
+    font-weight: inherit;
+    color: inherit;
+    text-align: start;
+}
+
+.invite {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 6px;
+}
+
+.invite .q {
+    width: min(260px, 70vw);
+    aspect-ratio: 1;
+}
+
+.invite .q svg {
+    width: 100%;
+    height: 100%;
+}
+
+.invite b {
+    font: 400 32px/1.1 'Lilita One';
+    letter-spacing: 0.04em;
+}
+
+.invite p {
+    color: var(--mut);
+}
+
+.path {
+    cursor: pointer;
+    font-weight: 400;
+    grid-template-rows: auto auto 1fr;
+}
+
+.path .ic {
+    margin-bottom: 4px;
+}
+
+.stampic {
+    padding: 9px;
+    color: var(--red);
+}
+
+@media (min-width: 700px) {
+    .invite.row2 {
+        grid-template-columns: 170px minmax(0, 1fr);
+        justify-items: start;
+        text-align: start;
+        align-items: center;
+        gap: 20px;
+    }
+    .invite.row2 .q {
+        width: 170px;
+    }
+}
+
+.bingo .panel .tiles {
+    grid-template-columns: 1fr;
+}
+
+.seg .soon {
+    font-size: 11px;
+    padding: 3px 7px;
+}
+
+.ow .mh {
+    padding-top: 24px;
+}
+
+.invite small {
+    display: block;
+}
+
+@media (min-width: 600px) {
+    .ow .tiles > :only-child {
+        grid-column: 1/-1;
+    }
+    .ow .tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
