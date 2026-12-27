@@ -6,6 +6,7 @@ import { endDraw, restartDraw, setEvery, toggleAuto } from '../../lib/draw.js';
 import { plural } from '../../lib/format.js';
 import { useMediaQuery } from '../../lib/hooks.js';
 import { app, useApp, useUI } from '../../lib/store.js';
+import { Icon } from '../icons.jsx';
 import { cancelDraw, shakeAll, shakeAndDraw } from '../shaker/actions.js';
 import { Shaker } from '../shaker/shaker.jsx';
 import { MAX_IN_ROW, Tool, Tools } from '../tools.jsx';
@@ -61,7 +62,17 @@ function LookButton({ look }) {
     );
 }
 
-function NextStar({ game, left }) {
+function nextStarText(soon, compact) {
+    if (soon === 0) {
+        return compact ? 'é a próxima' : 'A próxima é estrela';
+    }
+
+    const wait = `em ${plural(soon, 'bola', 'bolas')}`;
+
+    return compact ? wait : `Estrela ${wait}`;
+}
+
+function NextStar({ game, left, compact }) {
     const soon = left ? starIn(game.drawn, game) : null;
 
     if (soon === null) {
@@ -70,24 +81,39 @@ function NextStar({ game, left }) {
 
     return (
         <p className="nxt">
-            <b>
-                ★{' '}
-                {soon === 0
-                    ? 'A próxima é estrela'
-                    : `Estrela em ${plural(soon, 'bola', 'bolas')}`}
-            </b>
+            <b>★ {nextStarText(soon, compact)}</b>
         </p>
     );
 }
 
-// Bola da vez, com a animação e o resumo do sorteio
-function Stage({ game, left, nstar, onDraw, children }) {
+// As últimas bolas que saíram. O toque abre o histórico.
+const LastBalls = ({ game, onClick }) => (
+    <button className="lastb" aria-label="Histórico" onClick={onClick}>
+        <Icon name="historico" />
+        {game.drawn.length > 1 ? (
+            game.drawn
+                .slice(-5, -1)
+                .reverse()
+                .map((ball) => (
+                    <i key={ball} className={isStar(ball) ? 's' : ''}>
+                        {isStar(ball) ? '★' : ball}
+                    </i>
+                ))
+        ) : (
+            <span>Histórico</span>
+        )}
+    </button>
+);
+
+// Bola da vez, com a animação e o resumo do sorteio. Em compact, o histórico e
+// o telão ficam dentro do quadro.
+function Stage({ game, left, nstar, compact, onDraw, onHistory, onTelao }) {
     const look = useApp((s) => s.look);
 
     const previous = previousBalls(game);
 
     return (
-        <div className="draw">
+        <div className={cx('draw', compact && 'compact')}>
             <div className="shk">
                 <Shaker
                     look={look}
@@ -104,10 +130,28 @@ function Stage({ game, left, nstar, onDraw, children }) {
                         <span key={text}>{text}</span>
                     ))}
                 </p>
-                <p className="prev">{previous && `Anteriores: ${previous}`}</p>
-                {nstar > 0 && <NextStar game={game} left={left} />}
-                {children && <div className="quick">{children}</div>}
+                {!compact && (
+                    <p className="prev">
+                        {previous && `Anteriores: ${previous}`}
+                    </p>
+                )}
+                {nstar > 0 && (
+                    <NextStar game={game} left={left} compact={compact} />
+                )}
             </div>
+            {compact && (
+                <>
+                    <LastBalls game={game} onClick={onHistory} />
+                    <button
+                        className="lookb telaob"
+                        aria-label="Telão"
+                        title="Telão"
+                        onClick={onTelao}
+                    >
+                        <Icon name="telao" />
+                    </button>
+                </>
+            )}
         </div>
     );
 }
@@ -288,20 +332,10 @@ export function DrawScreen({
     const hasTabs = wide && allPanels.length > 0;
     const count = 4 + panelTools.length + tools.length;
 
-    // Para caber em uma linha só, estes três vão para o lado da bola
-    const crowded = count > MAX_IN_ROW;
-
-    const viewTools = (
-        <>
-            <Tool
-                icon="historico"
-                label="Histórico"
-                onClick={() => setSheet('historico')}
-            />
-            <TipsTool slot={slot} game={game} />
-            <Tool icon="telao" label="Telão" onClick={telao.open} />
-        </>
-    );
+    // Para caber em uma linha só, o histórico e o telão vão para perto da bola
+    // e o convite fica na etapa das cartelas
+    const compact = count > MAX_IN_ROW;
+    const openHistory = () => setSheet('historico');
 
     return (
         <main className="wrap fit">
@@ -321,9 +355,15 @@ export function DrawScreen({
             </div>
             <div className={cx('mesa', !hasTabs && 'one')}>
                 <div className="mleft">
-                    <Stage game={game} left={left} nstar={nstar} onDraw={draw}>
-                        {crowded && viewTools}
-                    </Stage>
+                    <Stage
+                        game={game}
+                        left={left}
+                        nstar={nstar}
+                        compact={compact}
+                        onDraw={draw}
+                        onHistory={openHistory}
+                        onTelao={telao.open}
+                    />
                     <button
                         className="pri cta drawb"
                         disabled={!left}
@@ -331,7 +371,7 @@ export function DrawScreen({
                     >
                         {left ? 'Sortear bola' : 'Todas as bolas saíram'}
                     </button>
-                    <Tools count={crowded ? count - 3 : count}>
+                    <Tools count={compact ? 2 + panelTools.length : count}>
                         {game.auto ? (
                             <Tool
                                 icon="pausar"
@@ -356,10 +396,25 @@ export function DrawScreen({
                                 onClick={() => openPanel(key)}
                             />
                         ))}
-                        {!crowded && viewTools}
-                        {tools.map((tool) => (
-                            <Tool key={tool.label} {...tool} />
-                        ))}
+                        {!compact && (
+                            <Tool
+                                icon="historico"
+                                label="Histórico"
+                                onClick={openHistory}
+                            />
+                        )}
+                        <TipsTool slot={slot} game={game} />
+                        {!compact && (
+                            <Tool
+                                icon="telao"
+                                label="Telão"
+                                onClick={telao.open}
+                            />
+                        )}
+                        {!compact &&
+                            tools.map((tool) => (
+                                <Tool key={tool.label} {...tool} />
+                            ))}
                     </Tools>
                     <Board game={game} nstar={nstar} />
                 </div>

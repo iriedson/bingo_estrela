@@ -4,13 +4,7 @@ import { toggleAuto } from '../../lib/draw.js';
 import { useApp } from '../../lib/store.js';
 import { shakeAndDraw } from '../shaker/actions.js';
 import { Shaker } from '../shaker/shaker.jsx';
-import {
-    BigBall,
-    Board,
-    drawnSummary,
-    previousBalls,
-    toggleTips,
-} from './board.jsx';
+import { BigBall, Board, previousBalls, toggleTips } from './board.jsx';
 
 // Nem todo aparelho permite tela cheia. Sem ela, o telão ocupa a página.
 const enterFullscreen = () =>
@@ -65,25 +59,24 @@ export function Telao({
 
     return (
         <div className="telao" role="dialog" aria-label="Telão do sorteio">
-            <div className="tt">
-                <h2>{drawnSummary(game, nstar).join(' · ')}</h2>
-                <div className="bar">
-                    {controls}
-                    <button
-                        aria-pressed={game.tips}
-                        className={game.tips ? 'yel' : ''}
-                        onClick={() => toggleTips(slot)}
-                    >
-                        Dicas
-                    </button>
-                    <button onClick={onClose}>Sair</button>
-                </div>
-            </div>
             <div className="now">
                 {shaker}
                 <BigBall ball={game.drawn.at(-1)} total={game.total} />
-                <div>
-                    <p>{previous && `Anteriores: ${previous}`}</p>
+                <div className="info">
+                    <div className="tt">
+                        <p>{previous && `Anteriores: ${previous}`}</p>
+                        <div className="bar">
+                            {controls}
+                            <button
+                                aria-pressed={game.tips}
+                                className={game.tips ? 'yel' : ''}
+                                onClick={() => toggleTips(slot)}
+                            >
+                                Dicas
+                            </button>
+                            <button onClick={onClose}>Sair</button>
+                        </div>
+                    </div>
                     {action}
                 </div>
             </div>

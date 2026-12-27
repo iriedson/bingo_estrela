@@ -102,15 +102,15 @@
 
 /* em tela estreita, cada letra ocupa duas linhas */
 @container (max-width: 560px) {
-    .mleft .board {
+    .board {
         --cols: var(--half);
         --lines: var(--halfrows);
     }
 }
 
-/* no telão, só com altura sobrando */
-@container (max-width: 560px) and (min-height: 215px) {
-    .board {
+/* no telão, também no tablet em pé */
+@container (max-width: 900px) and (min-height: 500px) {
+    .telao .board {
         --cols: var(--half);
         --lines: var(--halfrows);
     }
@@ -118,7 +118,7 @@
 
 @media (max-width: 899px) {
     /* com pouca altura a página rola, em vez de cortar números */
-    .mleft .boardbox {
+    .boardbox {
         min-height: calc(var(--halfrows) * 17px + var(--groups) * 5px);
     }
     .board {
@@ -131,8 +131,8 @@
 .telao .board {
     --max: 110px;
     --head: clamp(24px, 5vw, 64px);
-    --space: 6px;
-    --pad: 2px;
+    --space: 4px;
+    --font: 0.62;
 }
 
 .telao .group > b {

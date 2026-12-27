@@ -1,40 +1,39 @@
 .telao {
+    --size: min(24vh, 34vw, 240px);
     position: fixed;
     inset: 0;
     z-index: 70;
     background: var(--red);
     color: #fff;
     display: grid;
-    --size: min(25vh, 34vw, 260px);
-    grid-template-rows: auto auto minmax(140px, 1fr);
-    padding: 18px;
+    grid-template-rows: auto minmax(0, 1fr);
+    padding: 14px 18px;
     gap: 14px;
     overflow: auto;
-}
-
-.telao .tt {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.telao .tt h2 {
-    font-size: clamp(26px, 4vw, 44px);
 }
 
 .telao .now {
     display: grid;
     grid-template-columns: auto auto minmax(0, 1fr);
     align-items: center;
-    gap: 12px 28px;
+    gap: 10px 24px;
 }
 
-.telao .now > div:last-child {
+.telao .info {
     display: grid;
     gap: 12px;
-    font-size: clamp(16px, 2vw, 26px);
+}
+
+.telao .tt {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    min-height: 56px;
+}
+
+.telao .tt p {
+    font-size: clamp(15px, 1.8vw, 24px);
     font-weight: 700;
 }
 
@@ -64,7 +63,7 @@
 
 .telao .drawb {
     width: 100%;
-    min-height: clamp(52px, 11vh, 96px);
+    min-height: clamp(48px, 11vh, 96px);
     font-size: clamp(24px, 3.4vw, 46px);
 }
 
@@ -72,42 +71,59 @@
     box-shadow: 0 5px 0 color-mix(in srgb, var(--yel) 70%, #000);
 }
 
+/* em pé: controles, bola e botão, um embaixo do outro */
 @media (max-width: 700px) {
-    .telao .tt .bar {
-        grid-template-columns: none;
-        grid-auto-flow: column;
-    }
-    .telao .tt .bar > button {
-        grid-column: auto;
-    }
     .telao {
-        padding: 12px;
+        --size: min(16vh, 30vw);
+        padding: 10px;
         gap: 10px;
     }
     .telao .now {
         grid-template-columns: 1fr 1fr;
         justify-items: center;
+        gap: 8px;
     }
-    .telao .now > div:last-child {
+    .telao .big:first-child {
+        grid-column: 1/-1;
+    }
+    .telao .info,
+    .telao .tt {
+        display: contents;
+    }
+    .telao .tt p {
+        display: none;
+    }
+    .telao .bar {
+        order: -1;
         grid-column: 1/-1;
         width: 100%;
-        text-align: center;
+        grid-template-columns: none;
+        grid-auto-flow: column;
+    }
+    .telao .tt .bar > button {
+        grid-column: auto;
+        min-height: 40px;
+    }
+    .telao .drawb {
+        grid-column: 1/-1;
     }
 }
 
-@media (max-height: 620px) {
+@media (max-height: 480px) {
     .telao {
-        --size: min(18vh, 30vw);
-        padding: 10px;
+        padding: 8px 12px;
         gap: 8px;
     }
-    .telao .tt h2 {
-        font-size: 22px;
+    .telao .tt {
+        min-height: 0;
     }
-    .telao .now p {
-        display: none;
+    .telao .info {
+        gap: 6px;
+    }
+    .telao .bar > button {
+        min-height: 36px;
     }
     .telao .drawb {
-        min-height: 46px;
+        min-height: 40px;
     }
 }
