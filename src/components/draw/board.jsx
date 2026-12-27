@@ -80,7 +80,11 @@ const Ball = ({ ball, drawn, onToggle }) => {
 export function Board({ game, nstar = 0, onToggle }) {
     const { drawn, total } = game;
     const perRow = total / 5;
-    const half = Math.ceil(perRow / 2);
+    // Em tela estreita, a letra com muitos números ocupa duas linhas
+    const half = perRow > 10 ? Math.ceil(perRow / 2) : perRow;
+
+    const linesFor = (columns) =>
+        5 * Math.ceil(perRow / columns) + Math.ceil(nstar / columns);
 
     const groups = BINGO.map((letter, row) => [
         letter,
@@ -92,17 +96,17 @@ export function Board({ game, nstar = 0, onToggle }) {
     }
 
     return (
-        <div className="boardbox">
-            <div
-                className="board"
-                style={{
-                    '--per': perRow,
-                    '--half': half,
-                    '--groups': groups.length,
-                    '--rows': 5 + Math.ceil(nstar / perRow),
-                    '--halfrows': 10 + Math.ceil(nstar / half),
-                }}
-            >
+        <div
+            className="boardbox"
+            style={{
+                '--per': perRow,
+                '--half': half,
+                '--groups': groups.length,
+                '--rows': linesFor(perRow),
+                '--halfrows': linesFor(half),
+            }}
+        >
+            <div className="board">
                 {groups.map(([name, balls]) => (
                     <div key={name} className="group">
                         <b>{name}</b>

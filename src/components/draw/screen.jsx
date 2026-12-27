@@ -8,7 +8,7 @@ import { useMediaQuery } from '../../lib/hooks.js';
 import { app, useApp, useUI } from '../../lib/store.js';
 import { cancelDraw, shakeAll, shakeAndDraw } from '../shaker/actions.js';
 import { Shaker } from '../shaker/shaker.jsx';
-import { Tool, Tools } from '../tools.jsx';
+import { MAX_IN_ROW, Tool, Tools } from '../tools.jsx';
 import { Field, Segmented, Sheet } from '../ui.jsx';
 import {
     BigBall,
@@ -74,14 +74,14 @@ function NextStar({ game, left }) {
                 ★{' '}
                 {soon === 0
                     ? 'A próxima é estrela'
-                    : `Estrela depois de ${plural(soon, 'bola', 'bolas')}`}
+                    : `Estrela em ${plural(soon, 'bola', 'bolas')}`}
             </b>
         </p>
     );
 }
 
 // Bola da vez, com a animação e o resumo do sorteio
-function Stage({ game, left, nstar, onDraw }) {
+function Stage({ game, left, nstar, onDraw, children }) {
     const look = useApp((s) => s.look);
 
     const previous = previousBalls(game);
@@ -106,6 +106,7 @@ function Stage({ game, left, nstar, onDraw }) {
                 </p>
                 <p className="prev">{previous && `Anteriores: ${previous}`}</p>
                 {nstar > 0 && <NextStar game={game} left={left} />}
+                {children && <div className="quick">{children}</div>}
             </div>
         </div>
     );
@@ -285,6 +286,22 @@ export function DrawScreen({
     const current = allPanels.find(({ key }) => key === panel);
     const panelTools = wide ? [] : allPanels;
     const hasTabs = wide && allPanels.length > 0;
+    const count = 4 + panelTools.length + tools.length;
+
+    // Para caber em uma linha só, estes três vão para o lado da bola
+    const crowded = count > MAX_IN_ROW;
+
+    const viewTools = (
+        <>
+            <Tool
+                icon="historico"
+                label="Histórico"
+                onClick={() => setSheet('historico')}
+            />
+            <TipsTool slot={slot} game={game} />
+            <Tool icon="telao" label="Telão" onClick={telao.open} />
+        </>
+    );
 
     return (
         <main className="wrap fit">
@@ -304,12 +321,9 @@ export function DrawScreen({
             </div>
             <div className={cx('mesa', !hasTabs && 'one')}>
                 <div className="mleft">
-                    <Stage
-                        game={game}
-                        left={left}
-                        nstar={nstar}
-                        onDraw={draw}
-                    />
+                    <Stage game={game} left={left} nstar={nstar} onDraw={draw}>
+                        {crowded && viewTools}
+                    </Stage>
                     <button
                         className="pri cta drawb"
                         disabled={!left}
@@ -317,7 +331,7 @@ export function DrawScreen({
                     >
                         {left ? 'Sortear bola' : 'Todas as bolas saíram'}
                     </button>
-                    <Tools count={4 + panelTools.length + tools.length}>
+                    <Tools count={crowded ? count - 3 : count}>
                         {game.auto ? (
                             <Tool
                                 icon="pausar"
@@ -342,13 +356,7 @@ export function DrawScreen({
                                 onClick={() => openPanel(key)}
                             />
                         ))}
-                        <Tool
-                            icon="historico"
-                            label="Histórico"
-                            onClick={() => setSheet('historico')}
-                        />
-                        <TipsTool slot={slot} game={game} />
-                        <Tool icon="telao" label="Telão" onClick={telao.open} />
+                        {!crowded && viewTools}
                         {tools.map((tool) => (
                             <Tool key={tool.label} {...tool} />
                         ))}

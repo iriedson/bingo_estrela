@@ -31,7 +31,7 @@ const PAGES = {
 };
 
 // Páginas de quem joga, com topo próprio e sem o menu
-const PLAYER_PAGES = { jogar: Jogar, marcar: Marcar };
+const PLAYER_PAGES = { jogar: Jogar, marcar: Marcar, minhas: Marcar };
 
 const useHash = () =>
     React.useSyncExternalStore(
@@ -117,7 +117,7 @@ export default function App() {
     if (PlayerPage) {
         return (
             <>
-                <PlayerPage key={hash} />
+                <PlayerPage key={hash} route={route} />
                 <Toasts hideHost />
             </>
         );

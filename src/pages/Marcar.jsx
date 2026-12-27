@@ -63,7 +63,15 @@ function CardTabs({ cards, open, onOpen }) {
 }
 
 // tools e bingo só vêm na tela de uma cartela só
-function PlayCard({ card, prefs, host, showAll, tools = [], bingo }) {
+function PlayCard({
+    card,
+    prefs,
+    host,
+    showAll,
+    hideStatus,
+    tools = [],
+    bingo,
+}) {
     const { game } = card;
     const nstar = (host || game)?.nstar || 0;
     const earned = host ? host.stars[game.no] || 0 : card.earned;
@@ -110,9 +118,14 @@ function PlayCard({ card, prefs, host, showAll, tools = [], bingo }) {
                     </div>
                 )}
             </div>
-            <div className="mst">
-                <CardStatus card={card} mode={host ? host.win : game?.mode} />
-            </div>
+            {!hideStatus && (
+                <div className="mst">
+                    <CardStatus
+                        card={card}
+                        mode={host ? host.win : game?.mode}
+                    />
+                </div>
+            )}
             {isPlacing && (
                 <PlaceStar onLose={() => loseStars(card.id, earned)} />
             )}
@@ -161,9 +174,12 @@ function BingoScreen({ card, onClose }) {
     );
 }
 
-export default function Marcar() {
-    const { cards, prefs, open } = useApp((s) => s.marker);
+// Em #minhas, aberta de dentro do sorteio, só entram as cartelas desse jogo
+export default function Marcar({ route }) {
+    const { cards: saved, prefs, open } = useApp((s) => s.marker);
     const game = useApp((s) => s.game);
+    const inGame = route === 'minhas';
+    const cards = inGame ? cardsFrom(saved, game) : saved;
     const [sheet, setSheet] = React.useState('');
     const [shouting, setShouting] = React.useState(false);
     const showAll = open === ALL && cards.length > 1;
@@ -173,18 +189,18 @@ export default function Marcar() {
 
     React.useEffect(() => {
         if (!card) {
-            go('marcador');
+            go(inGame ? 'sorteio' : 'marcador');
         } else if (!showAll && open !== card.id) {
             openCard(card.id);
         }
-    }, [card, open, showAll]);
+    }, [card, inGame, open, showAll]);
 
     if (!card) {
         return null;
     }
 
     const closeSheet = () => setSheet('');
-    const isHosting = game.on && cardsFrom(shown, game).length > 0;
+    const isHosting = inGame || (game.on && cardsFrom(shown, game).length > 0);
 
     const switchTo = (id) => {
         openCard(id);
@@ -252,13 +268,15 @@ export default function Marcar() {
                 style={{ '--hc': THEMES[headerColor] }}
             >
                 <div className="wrap">
-                    <button
-                        className="round"
-                        onClick={() => go('marcador')}
-                        aria-label="Voltar para o marcador"
-                    >
-                        ←
-                    </button>
+                    {!inGame && (
+                        <button
+                            className="round"
+                            onClick={() => go('marcador')}
+                            aria-label="Voltar para o marcador"
+                        >
+                            ←
+                        </button>
+                    )}
                     <h1>{showAll ? 'Minhas cartelas' : cardLabel(card)}</h1>
                     {isHosting && (
                         <button
@@ -278,6 +296,7 @@ export default function Marcar() {
                 className={cx(
                     'wrap play',
                     showAll && 'all',
+                    inGame && 'ingame',
                     cards.length > 1 && 'many',
                 )}
             >
@@ -297,6 +316,7 @@ export default function Marcar() {
                             prefs={prefs}
                             host={host}
                             showAll={showAll}
+                            hideStatus={inGame}
                             tools={showAll ? [] : tools}
                             bingo={!showAll && bingo}
                         />

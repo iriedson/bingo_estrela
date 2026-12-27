@@ -108,7 +108,7 @@ export function OwnCard({ game }) {
 
     const openFull = () => {
         openCard(card.id);
-        go('marcar');
+        go('minhas');
     };
 
     return (

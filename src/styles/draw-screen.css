@@ -401,7 +401,7 @@
     .fit {
         gap: 8px;
         padding: 8px 14px;
-        min-height: 480px;
+        min-height: min-content;
     }
     .fit .mh:has(.steps) > div:first-child {
         display: none;
@@ -486,6 +486,47 @@
     }
     .mleft .prev {
         grid-column: 1/-1;
+    }
+    /* com os três botões ao lado, a próxima estrela toma o lugar do total */
+    .last:has(.quick) .nxt {
+        grid-row: 1;
+        align-self: end;
+        min-height: 0;
+        white-space: nowrap;
+    }
+    .last:has(.quick) .nxt:not(:empty) {
+        font-size: 13px;
+    }
+    .last:has(.quick):has(.nxt:not(:empty)) .cnt {
+        padding-bottom: 18px;
+    }
+    .last:has(.quick):has(.nxt:not(:empty)) .cnt span + span {
+        display: none;
+    }
+    .quick {
+        grid-column: 3;
+        grid-row: 2;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px;
+        margin-left: -4px;
+    }
+    .fit .quick .tool {
+        flex-direction: column;
+        gap: 1px;
+        min-height: 40px;
+        padding: 2px 0;
+        border-radius: 10px;
+        border-width: 1.5px;
+        font-size: 9.5px;
+        letter-spacing: -0.03em;
+    }
+    .fit .quick .icon {
+        width: 18px;
+        height: 18px;
+    }
+    .mleft .toolbar .tool {
+        font-size: clamp(9px, 2.9cqw, 13px);
     }
     .lookb {
         left: -6px;
@@ -580,8 +621,12 @@
     .ends button {
         padding-inline: 8px;
     }
-    .fit {
-        min-height: 510px;
+    .quick .tool span {
+        display: none;
+    }
+    .last:has(.quick) .nxt:not(:empty) {
+        margin-left: -6px;
+        font-size: 11px;
     }
     .fit .steps button {
         gap: 4px;

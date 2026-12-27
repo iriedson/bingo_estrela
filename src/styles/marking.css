@@ -180,6 +180,14 @@
     --taken: 246px;
 }
 
+.play.ingame:not(.all) .card {
+    --taken: 156px;
+}
+
+.play.ingame.many:not(.all) .card {
+    --taken: 216px;
+}
+
 .play:not(.all) .mst {
     min-height: 24px;
 }

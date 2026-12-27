@@ -87,7 +87,7 @@ const TOPICS = [
         ],
     ],
     [
-        ['marcar'],
+        ['marcar', 'minhas'],
         'Marcar a cartela',
         [
             'Toque nos números que saírem. Para desmarcar, toque de novo.',

@@ -2,7 +2,7 @@ import { cx } from '../lib/cx.js';
 import { Icon } from './icons.jsx';
 import { Sheet } from './ui.jsx';
 
-const MAX_IN_ROW = 5;
+export const MAX_IN_ROW = 5;
 
 // Barra de ícones do mesmo tamanho. Com muitos, a tela estreita usa duas linhas.
 export function Tools({ count, children }) {
@@ -19,7 +19,11 @@ export function Tools({ count, children }) {
 
 // icon é o nome de um ícone ou um desenho pronto
 export const Tool = ({ icon, label, badge, on, className, ...props }) => (
-    <button className={cx('tool', on && 'yel', className)} {...props}>
+    <button
+        className={cx('tool', on && 'yel', className)}
+        title={label}
+        {...props}
+    >
         {typeof icon === 'string' ? <Icon name={icon} /> : icon}
         <span>{label}</span>
         {badge > 0 && <i>{badge}</i>}
