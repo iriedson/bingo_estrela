@@ -61,6 +61,7 @@ export function BigBall({ ball, total }) {
 export function Board({ game, nstar = 0, onToggle, huge }) {
     const { drawn, total } = game;
     const perRow = total / 5;
+    const half = Math.ceil(perRow / 2);
     const last = drawn.at(-1);
 
     const renderBall = (ball) => {
@@ -91,6 +92,9 @@ export function Board({ game, nstar = 0, onToggle, huge }) {
                 style={{
                     '--per': perRow,
                     '--rows': 5 + Math.ceil(nstar / perRow),
+                    '--half': half,
+                    '--starrows': Math.ceil(nstar / perRow),
+                    '--starhalf': Math.ceil(nstar / half),
                 }}
             >
                 {BINGO.map((letter, row) => (
@@ -102,16 +106,11 @@ export function Board({ game, nstar = 0, onToggle, huge }) {
                     </React.Fragment>
                 ))}
                 {nstar > 0 && (
-                    <div className="h" aria-label="Estrelas">
+                    <div className="h st" aria-label="Estrelas">
                         ★
                     </div>
                 )}
-                {Array.from({ length: nstar }, (_, i) => (
-                    <React.Fragment key={i}>
-                        {i > 0 && i % perRow === 0 && <div />}
-                        {renderBall(-(i + 1))}
-                    </React.Fragment>
-                ))}
+                {Array.from({ length: nstar }, (_, i) => renderBall(-(i + 1)))}
             </div>
         </div>
     );
@@ -122,23 +121,40 @@ export const toggleTips = (slot) =>
         s[slot].tips = !s[slot].tips;
     });
 
-// Com as dicas ligadas, o espaço do bordão existe até sem bordão, para nada
-// mudar de lugar durante o sorteio
-export function CallTip({ game }) {
-    if (!game.tips) {
-        return null;
-    }
+const TIP_TIME = 5000;
 
-    const ball = game.drawn.at(-1);
-    const calls = callsOf(ball, game.total);
+// O bordão aparece por cima da página e some sozinho
+export function CallToast({ game }) {
+    const { drawn, tips, total } = game;
+    const count = React.useRef(drawn.length);
+    const [ball, setBall] = React.useState(null);
+
+    React.useEffect(() => {
+        const isNew = drawn.length > count.current;
+
+        count.current = drawn.length;
+        setBall(tips && isNew ? drawn.at(-1) : null);
+    }, [drawn, tips]);
+
+    React.useEffect(() => {
+        const timer = setTimeout(() => setBall(null), TIP_TIME);
+
+        return () => clearTimeout(timer);
+    }, [ball]);
+
+    const calls = callsOf(ball, total);
 
     return (
-        <div className="tipslot">
+        <div className="calltoast" role="status">
             {calls.length > 0 && (
-                <div className="tip" key={ball}>
-                    {calls.map((call) => (
-                        <b key={call}>“{call}”</b>
-                    ))}
+                <div key={ball} onClick={() => setBall(null)}>
+                    <i>{ball}</i>
+                    <p>
+                        {calls.map((call) => (
+                            <b key={call}>“{call}”</b>
+                        ))}
+                    </p>
+                    <span style={{ animationDuration: `${TIP_TIME}ms` }} />
                 </div>
             )}
         </div>

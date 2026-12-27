@@ -106,7 +106,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding-block: 14px;
+    padding-block: 8px;
     max-width: 560px;
 }
 
@@ -221,17 +221,9 @@
     color: #d99a00;
 }
 
-.placing .n:not(.e):not(.sp) {
+.placing .n:not(.e):not(.sp):not(.m) {
     outline: 2px dashed #e2a400;
     outline-offset: -5px;
-}
-
-.bingobar {
-    position: sticky;
-    bottom: 0;
-    padding: 10px 0 14px;
-    background: linear-gradient(transparent, var(--bg) 35%);
-    z-index: 5;
 }
 
 .callbar {

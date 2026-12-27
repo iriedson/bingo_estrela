@@ -23,6 +23,8 @@
 
 .play {
     padding-inline: 20px;
+    padding-top: 10px;
+    gap: 10px;
     width: 100%;
 }
 
@@ -165,4 +167,47 @@
     font-family: 'Lilita One', sans-serif;
     font-weight: 400;
     font-size: calc(var(--u) * var(--fs, 8.4) * 1.15);
+}
+
+/* a cartela cabe na tela junto com os botões */
+.play:not(.all) .card {
+    --taken: 186px;
+    width: min(100%, max(280px, calc((100dvh - var(--taken)) * var(--ratio))));
+    margin-inline: auto;
+}
+
+.play.many:not(.all) .card {
+    --taken: 246px;
+}
+
+.play:not(.all) .mst {
+    min-height: 24px;
+}
+
+.placestar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 4px 8px 4px 10px;
+    border-radius: 14px;
+    background: var(--yel);
+    color: #2a1a00;
+}
+
+.placestar > svg {
+    width: 30px;
+    height: 30px;
+    fill: var(--red);
+    flex: none;
+}
+
+.placestar b {
+    flex: 1;
+    line-height: 1.2;
+}
+
+.placestar button {
+    min-height: 40px;
+    padding-inline: 12px;
 }

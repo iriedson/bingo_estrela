@@ -28,7 +28,6 @@ const PAGES = {
     sorteador: Sorteador,
     gerador: Gerador,
     marcador: Marcador,
-    painel: Marcador,
 };
 
 // Páginas de quem joga, com topo próprio e sem o menu

@@ -6,20 +6,20 @@ import { endDraw, restartDraw, setEvery, toggleAuto } from '../../lib/draw.js';
 import { plural } from '../../lib/format.js';
 import { useMediaQuery } from '../../lib/hooks.js';
 import { app, useApp, useUI } from '../../lib/store.js';
-import { Icon } from '../icons.jsx';
 import { cancelDraw, shakeAll, shakeAndDraw } from '../shaker/actions.js';
 import { Shaker } from '../shaker/shaker.jsx';
 import { Tool, Tools } from '../tools.jsx';
-import { Field, OptionButton, Segmented, Sheet, TextIcon } from '../ui.jsx';
+import { Field, Segmented, Sheet } from '../ui.jsx';
 import {
     BigBall,
     Board,
-    CallTip,
+    CallToast,
     HistorySheet,
     TipsTool,
     drawnSummary,
     previousBalls,
 } from './board.jsx';
+import { Restart } from './restart.jsx';
 import { StarPanel } from './stars.jsx';
 import { DrawTelao, useTelao } from './telao.jsx';
 
@@ -91,7 +91,6 @@ function Stage({ game, left, nstar, onDraw }) {
                 </p>
                 <p className="prev">{previous && `Anteriores: ${previous}`}</p>
                 {nstar > 0 && <NextStar game={game} left={left} />}
-                <CallTip game={game} />
             </div>
         </div>
     );
@@ -212,50 +211,6 @@ function AutoSheet({ slot, game, onClose }) {
     );
 }
 
-function NewDrawSheet({ slot, onRules, onClose }) {
-    const restart = () => {
-        cancelDraw();
-        restartDraw(slot);
-        onClose();
-    };
-
-    const changeRules = () => {
-        cancelDraw();
-        endDraw(slot);
-        onRules();
-    };
-
-    return (
-        <Sheet title="Novo sorteio" onClose={onClose}>
-            <p>
-                As bolas que já saíram{' '}
-                {slot === 'game' && 'e as marcas em Minha cartela '}
-                serão apagadas.
-            </p>
-            <OptionButton
-                icon={
-                    <TextIcon>
-                        <Icon name="novo" />
-                    </TextIcon>
-                }
-                title="Começar de novo"
-                sub="Com as mesmas regras"
-                onClick={restart}
-            />
-            <OptionButton
-                icon={
-                    <TextIcon>
-                        <Icon name="conferir" />
-                    </TextIcon>
-                }
-                title="Mudar as regras"
-                sub="Volta para a escolha do tipo de bingo"
-                onClick={changeRules}
-            />
-        </Sheet>
-    );
-}
-
 // Tela do sorteio, a mesma no jogo completo e no sorteador. panels são as
 // partes extras: abas em tela larga, ícones que abrem janelas em tela estreita.
 export function DrawScreen({
@@ -284,6 +239,17 @@ export function DrawScreen({
         }
     };
 
+    const restart = () => {
+        cancelDraw();
+        restartDraw(slot);
+    };
+
+    const changeRules = () => {
+        cancelDraw();
+        endDraw(slot);
+        onRules();
+    };
+
     const allPanels = [...panels];
 
     if (nstar) {
@@ -310,6 +276,15 @@ export function DrawScreen({
             <div className="mh">
                 {title}
                 {steps}
+                <Restart
+                    text={
+                        slot === 'game'
+                            ? 'As bolas que já saíram e as marcas em Minha cartela serão apagadas.'
+                            : 'As bolas que já saíram serão apagadas.'
+                    }
+                    onRestart={restart}
+                    onRules={changeRules}
+                />
             </div>
             <div className={cx('mesa', !hasTabs && 'one')}>
                 <div className="mleft">
@@ -321,11 +296,12 @@ export function DrawScreen({
                     />
                     <button
                         className="pri cta drawb"
-                        onClick={left ? draw : () => setSheet('novo')}
+                        disabled={!left}
+                        onClick={draw}
                     >
-                        {left ? 'Sortear bola' : 'Novo sorteio'}
+                        {left ? 'Sortear bola' : 'Todas as bolas saíram'}
                     </button>
-                    <Tools count={5 + panelTools.length + tools.length}>
+                    <Tools count={4 + panelTools.length + tools.length}>
                         {game.auto ? (
                             <Tool
                                 icon="pausar"
@@ -360,11 +336,6 @@ export function DrawScreen({
                         {tools.map((tool) => (
                             <Tool key={tool.label} {...tool} />
                         ))}
-                        <Tool
-                            icon="novo"
-                            label="Novo sorteio"
-                            onClick={() => setSheet('novo')}
-                        />
                     </Tools>
                     <Board game={game} nstar={nstar} />
                 </div>
@@ -387,13 +358,7 @@ export function DrawScreen({
             {sheet === 'historico' && (
                 <HistorySheet game={game} onClose={closeSheet} />
             )}
-            {sheet === 'novo' && (
-                <NewDrawSheet
-                    slot={slot}
-                    onRules={onRules}
-                    onClose={closeSheet}
-                />
-            )}
+            <CallToast game={game} />
             {telao.isOpen && (
                 <DrawTelao slot={slot} game={game} onClose={telao.close} />
             )}

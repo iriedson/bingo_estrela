@@ -36,6 +36,7 @@ export const freshMarks = () => ({
     stamps: {},
     placed: [],
     earned: 0,
+    lost: 0,
     bingoAt: 0,
 });
 
@@ -116,6 +117,16 @@ export function addGameCard(game, no, title, who = '') {
     return id;
 }
 
+export const starsLeft = ({ placed, lost = 0 }, earned) =>
+    Math.max(0, earned - placed.length - lost);
+
+// Estrela que não foi usada na hora não volta
+export const loseStars = (id, earned) =>
+    updateCard(id, (c) => {
+        c.earned = earned;
+        c.lost = earned - c.placed.length;
+    });
+
 function randomKey(options) {
     const keys = Object.keys(options);
 
@@ -129,12 +140,12 @@ export function tapCard(id, v, withStar) {
     const { stamp, stampColor } = app.get().marker.prefs;
 
     updateCard(id, (c) => {
+        if (withStar && c.marks.includes(v)) {
+            return;
+        }
+
         if (withStar || c.placed.includes(v)) {
             c.placed = toggle(c.placed, v);
-
-            if (withStar) {
-                c.marks = c.marks.filter((x) => x !== v);
-            }
 
             return;
         }

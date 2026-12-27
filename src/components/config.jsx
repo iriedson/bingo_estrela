@@ -44,7 +44,7 @@ function ModeSheet({ value, onChange, onClose }) {
     );
 }
 
-export function TotalSheet({ value, onChange, onClose }) {
+function TotalSheet({ value, onChange, onClose }) {
     return (
         <Sheet
             title="Quantidade de bolas"
@@ -268,8 +268,8 @@ function starTexts(game) {
 export function RuleTiles({ game, onChange, show, disabled, white, children }) {
     const [sheet, setSheet] = React.useState('');
     const close = () => setSheet('');
-    const hasStars = show.includes('stars') && KINDS[game.kind].stars;
-    const starsSet = game.stars.length;
+    const hasStars = show.includes('stars') && KINDS[game.kind]?.stars;
+    const starsSet = hasStars && game.stars.length;
 
     const tileProps = (key) => ({
         disabled,

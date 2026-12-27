@@ -14,14 +14,7 @@ export const togglePanelBall = (ball) =>
             : [...drawn, ball];
     });
 
-export const clearPanel = () =>
+export const setPanel = (changes) =>
     change((panel) => {
-        panel.drawn = [];
-    });
-
-// Com menos bolas no painel, saem as marcadas que não existem mais
-export const setPanelTotal = (total) =>
-    change((panel) => {
-        panel.total = total;
-        panel.drawn = panel.drawn.filter((ball) => ball <= total);
+        Object.assign(panel, changes);
     });

@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+    ANIMALS,
     CELLS,
     EMOJIS,
     FONTS,
@@ -146,7 +147,7 @@ function cleanMarker(saved) {
 
     marker.prefs = { ...defaultPrefs(), ...marker.prefs };
     fixOptions(marker.prefs, {
-        stamp: [{ ...INKS, ...PIECES, ...EMOJIS, mix: 1 }, 'bola'],
+        stamp: [{ ...INKS, ...ANIMALS, ...PIECES, ...EMOJIS, mix: 1 }, 'bola'],
         stampColor: [MARKERS, 'vermelho'],
         order: [ORDERS, 'original'],
         paper: [PAPERS, 'liso'],
@@ -158,7 +159,13 @@ function cleanMarker(saved) {
 }
 
 function cleanPanel(saved) {
-    const panel = { total: 75, drawn: [], tips: false, ...saved };
+    const panel = {
+        on: false,
+        total: 75,
+        drawn: [],
+        tips: false,
+        ...saved,
+    };
 
     fixOptions(panel, { total: [TOTALS, 75] });
 
@@ -194,7 +201,7 @@ function save(state) {
 
 // Estado salvo no aparelho. game (jogo completo), draw (sorteador) e maker
 // (gerador de cartelas) têm o mesmo formato e são independentes. panel são as
-// bolas anotadas à mão no Marcador.
+// bolas anotadas à mão no sorteador.
 export const app = createStore(load(), save);
 export const useApp = (select) => useStore(app, select);
 

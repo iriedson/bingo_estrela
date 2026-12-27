@@ -1,20 +1,10 @@
 import React from 'react';
 import { starOfCode } from '../lib/codes.js';
-import { toast } from '../lib/store.js';
-import { Field, Sheet } from './ui.jsx';
+import { Field, Sheet, StarIcon } from './ui.jsx';
 import { Stamp } from './stamps.jsx';
-import { Tool } from './tools.jsx';
+import { ConfirmSheet, Tool } from './tools.jsx';
 
-// Sem onEarn, as estrelas chegam sozinhas e o botão do código não aparece
-export function StarTools({
-    available,
-    placing,
-    onPlace,
-    disabled,
-    starKey,
-    earned,
-    onEarn,
-}) {
+export function EarnStarTool({ starKey, earned, disabled, onEarn }) {
     const [asking, setAsking] = React.useState(false);
 
     return (
@@ -25,21 +15,10 @@ export function StarTools({
                         <Stamp shape="estrela" />
                     </span>
                 }
-                label={placing ? 'Toque no número' : 'Usar estrela'}
-                badge={available}
-                on={placing}
-                aria-pressed={placing}
-                disabled={disabled || !available}
-                onClick={() => onPlace(!placing)}
+                label="Ganhei estrela"
+                disabled={disabled}
+                onClick={() => setAsking(true)}
             />
-            {onEarn && (
-                <Tool
-                    icon="novaestrela"
-                    label="Ganhei estrela"
-                    disabled={disabled}
-                    onClick={() => setAsking(true)}
-                />
-            )}
             {asking && (
                 <CodeSheet
                     starKey={starKey}
@@ -52,6 +31,29 @@ export function StarTools({
                 />
             )}
         </>
+    );
+}
+
+// Fica no lugar dos botões até a pessoa usar a estrela ou desistir dela
+export function PlaceStar({ onLose }) {
+    const [leaving, setLeaving] = React.useState(false);
+
+    return (
+        <div className="placestar" role="status">
+            <StarIcon />
+            <b>Toque no número que quer marcar</b>
+            <button onClick={() => setLeaving(true)}>Cancelar</button>
+            {leaving && (
+                <ConfirmSheet
+                    title="Perder a estrela?"
+                    action="Perder estrela"
+                    onConfirm={onLose}
+                    onClose={() => setLeaving(false)}
+                >
+                    <p>A estrela só vale agora. Se cancelar, você perde ela.</p>
+                </ConfirmSheet>
+            )}
+        </div>
     );
 }
 
@@ -70,7 +72,6 @@ function CodeSheet({ starKey, earned, onEarn, onClose }) {
             setError('Essa estrela você já recebeu.');
         } else {
             onEarn(order);
-            toast('Estrela liberada!', { kind: 'y' });
         }
     };
 
@@ -93,7 +94,7 @@ function CodeSheet({ starKey, earned, onEarn, onClose }) {
                 <p className="err" role="status">
                     {error}
                 </p>
-                <button className="pri">Receber estrela</button>
+                <button className="pri">Usar estrela</button>
             </form>
         </Sheet>
     );

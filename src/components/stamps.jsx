@@ -1,11 +1,18 @@
 import { cx } from '../lib/cx.js';
-import { EMOJIS, INKS, MARKERS, PIECES, isColored } from '../lib/options.js';
+import {
+    ANIMALS,
+    EMOJIS,
+    INKS,
+    MARKERS,
+    PIECES,
+    isColored,
+} from '../lib/options.js';
 import { ART } from './stampart.jsx';
 import { DoneButton, Field, Sheet, Swatches } from './ui.jsx';
 
 export const Stamp = ({ shape }) => (
     <svg
-        className={cx('stamp', shape in INKS && 'ink')}
+        className={cx('stamp', (shape in INKS || shape in ANIMALS) && 'ink')}
         viewBox="0 0 48 48"
         fill="currentColor"
         aria-hidden="true"
@@ -46,6 +53,7 @@ const emojiNames = Object.entries(EMOJIS).map(([key, [, name]]) => [key, name]);
 
 const GROUPS = [
     ['Carimbos', Object.entries(INKS)],
+    ['Carimbos de animais', Object.entries(ANIMALS)],
     ['Feijão, milho e ficha', Object.entries(PIECES)],
     ['Emojis', [...emojiNames, ['mix', 'Sortido']]],
 ];

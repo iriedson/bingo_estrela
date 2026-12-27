@@ -22,19 +22,19 @@ const TOPICS = [
         'Sorteador',
         [
             'Escolha o tipo de bingo e toque em Começar sorteio. As ' +
-                'regras ficam travadas até você tocar em Novo sorteio.',
+                'regras ficam travadas até você tocar em Recomeçar.',
             'Toque em Sortear bola ou arraste o globo ou o saco para ' +
                 'chacoalhar. No automático, as bolas saem sozinhas.',
             'Em Automático, escolha de quantos em quantos segundos sai uma ' +
                 'bola. No telão, a barra de espaço também sorteia.',
             'O sorteio fica salvo no aparelho: você pode abrir outra parte ' +
-                'do site e voltar depois. Para recomeçar, toque em Novo sorteio.',
-            'Sorteia com bolinhas de verdade? Use o Painel de bolas, no ' +
-                'Marcador.',
+                'do site e voltar depois. Para recomeçar, toque em Recomeçar.',
+            'Sorteia com bolinhas de verdade? Escolha Só marcar bolas e ' +
+                'toque nos números que saírem.',
             'O Histórico mostra todas as bolas na ordem em que saíram. O ' +
                 'botão ⇄ troca o globo pelo saco.',
-            'Em Dicas, os números famosos mostram o bordão, como “Dois ' +
-                'patinhos na lagoa”. Ligue ou desligue quando quiser, até ' +
+            'Em Dicas, os números famosos mostram o bordão por alguns ' +
+                'segundos, como “Dois patinhos na lagoa”. Ligue ou desligue quando quiser, até ' +
                 'durante o sorteio.',
         ],
     ],
@@ -89,27 +89,26 @@ const TOPICS = [
         'Marcar a cartela',
         [
             'Toque nos números que saírem. Para desmarcar, toque de novo.',
-            'Em Carimbo, escolha entre tinta, feijão, milho, ficha e ' +
-                'emojis. No Sortido, cada número ganha um emoji diferente.',
+            'Em Carimbo, escolha entre tinta, animais, feijão, milho, ' +
+                'ficha e emojis. No Sortido, cada número ganha um emoji diferente.',
             'Em Aparência, mude a cor, o fundo, as casas, a ordem dos ' +
                 'números e o lado das letras.',
             'Mudar a ordem é só visual: para fechar uma linha, vale a ' +
                 'ordem original. Os números de uma linha completa ficam com ' +
                 'a borda dourada.',
             'Ganhou uma estrela? Digite o código que o organizador ' +
-                'passar, toque em Usar estrela e escolha o número.',
+                'passar e toque no número que quer marcar. A estrela só vale ' +
+                'na hora: quem cancela perde.',
         ],
     ],
     [
-        ['marcador', 'painel'],
+        ['marcador'],
         'Marcador',
         [
             'Guarde aqui cartelas de qualquer bingo: por QR Code, por ' +
                 'foto ou digitando os números.',
             'Na foto, use boa luz, deixe a cartela reta e confira os ' +
                 'números antes de salvar.',
-            'O Painel de bolas é para quem sorteia com bolinhas de verdade: ' +
-                'toque nos números para anotar o que já saiu.',
             'Com mais de uma cartela, Marcar todas mostra todas na mesma tela.',
         ],
     ],

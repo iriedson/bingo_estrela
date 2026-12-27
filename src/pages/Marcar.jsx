@@ -5,7 +5,7 @@ import { CallBar, PlayerStatus, RecapBox } from '../components/live.jsx';
 import { CardStatus, MyCard } from '../components/mycard.jsx';
 import { PlayerModal } from '../components/notices.jsx';
 import { Stamp, StampSheet } from '../components/stamps.jsx';
-import { StarTools } from '../components/starstamp.jsx';
+import { EarnStarTool, PlaceStar } from '../components/starstamp.jsx';
 import { ConfirmSheet, Tool, Tools } from '../components/tools.jsx';
 import { cardKey } from '../lib/codes.js';
 import { cx } from '../lib/cx.js';
@@ -14,7 +14,9 @@ import { online } from '../lib/live/room.js';
 import {
     cardsFrom,
     clearMarks,
+    loseStars,
     openCard,
+    starsLeft,
     tapCard,
     updateCard,
 } from '../lib/mycards.js';
@@ -24,7 +26,6 @@ import { useApp, useUI } from '../lib/store.js';
 
 const HOST_TIMEOUT = 20000;
 const ALL = 'todas';
-const COMMON_TOOLS = 3;
 
 const cardLabel = (card) => (card.game ? `Cartela ${card.game.no}` : card.name);
 
@@ -61,59 +62,39 @@ function CardTabs({ cards, open, onOpen }) {
     );
 }
 
-// children são os ícones que aparecem antes dos da estrela
-function PlayCard({ card, prefs, host, placing, onPlace, showAll, children }) {
+// Na tela de uma cartela só, tools são os ícones que vão junto do da estrela
+function PlayCard({ card, prefs, host, showAll, tools = [] }) {
     const { game } = card;
     const nstar = (host || game)?.nstar || 0;
     const earned = host ? host.stars[game.no] || 0 : card.earned;
-    const available = Math.max(0, earned - card.placed.length);
-    const isPlacing = placing && available > 0;
     const locked = !!host && !host.on;
-    const starTools = host ? 1 : 2;
-    const toolCount = (children ? COMMON_TOOLS : 0) + (nstar ? starTools : 0);
+    const isPlacing = !locked && nstar > 0 && starsLeft(card, earned) > 0;
+    const canEarn = nstar > 0 && !host;
+    const toolCount = tools.length + (canEarn ? 1 : 0);
 
     const onTap = (v) => {
         const withStar = isPlacing && !card.placed.includes(v);
 
         tapCard(card.id, v, withStar);
         pushPresence();
-
-        if (withStar) {
-            onPlace(false);
-        }
     };
 
-    const onEarn = (order) => {
+    // Vale uma estrela por vez: as anteriores que não foram usadas se perderam
+    const onEarn = (order) =>
         change(card.id, (c) => {
-            c.earned = Math.max(c.earned, order);
+            c.earned = order;
+            c.lost = order - 1 - c.placed.length;
         });
-        onPlace(true);
-    };
 
     return (
         <div
+            style={{ '--ratio': card.cols / (card.rows + 2.2) }}
             className={cx(
                 'mkc',
                 isPlacing && 'placing',
                 showAll && card.cols > 6 && !prefs.side && 'wide',
             )}
         >
-            {toolCount > 0 && (
-                <Tools count={toolCount}>
-                    {children}
-                    {nstar > 0 && (
-                        <StarTools
-                            available={available}
-                            placing={isPlacing}
-                            onPlace={onPlace}
-                            disabled={locked}
-                            starKey={cardKey(card.cells)}
-                            earned={earned}
-                            onEarn={host ? null : onEarn}
-                        />
-                    )}
-                </Tools>
-            )}
             <div className="lockw">
                 <MyCard
                     card={card}
@@ -132,6 +113,21 @@ function PlayCard({ card, prefs, host, placing, onPlace, showAll, children }) {
             <div className="mst">
                 <CardStatus card={card} mode={host ? host.win : game?.mode} />
             </div>
+            {isPlacing && (
+                <PlaceStar onLose={() => loseStars(card.id, earned)} />
+            )}
+            {!isPlacing && toolCount > 0 && (
+                <Tools count={toolCount}>
+                    {canEarn && (
+                        <EarnStarTool
+                            starKey={cardKey(card.cells)}
+                            earned={earned}
+                            onEarn={onEarn}
+                        />
+                    )}
+                    {tools}
+                </Tools>
+            )}
         </div>
     );
 }
@@ -167,7 +163,6 @@ function BingoScreen({ card, onClose }) {
 export default function Marcar() {
     const { cards, prefs, open } = useApp((s) => s.marker);
     const game = useApp((s) => s.game);
-    const [placing, setPlacing] = React.useState('');
     const [sheet, setSheet] = React.useState('');
     const [shouting, setShouting] = React.useState(false);
     const showAll = open === ALL && cards.length > 1;
@@ -192,14 +187,12 @@ export default function Marcar() {
 
     const switchTo = (id) => {
         openCard(id);
-        setPlacing('');
         pushPresence();
     };
 
     const clear = () => {
         clearMarks(shown);
         pushPresence();
-        setPlacing('');
     };
 
     const shout = () => {
@@ -216,31 +209,43 @@ export default function Marcar() {
 
     const headerColor = showAll ? 'vermelho' : host?.theme || card.color;
 
-    const commonTools = (
-        <>
-            <Tool
-                icon={
-                    <span
-                        className="icon"
-                        style={{ color: MARKERS[prefs.stampColor] }}
-                    >
-                        <Stamp shape={prefs.stamp} />
-                    </span>
-                }
-                label="Carimbo"
-                onClick={() => setSheet('carimbo')}
-            />
-            <Tool
-                icon="personalizar"
-                label="Aparência"
-                onClick={() => setSheet('cartela')}
-            />
-            <Tool
-                icon="limpar"
-                label="Limpar"
-                onClick={() => setSheet('limpar')}
-            />
-        </>
+    const tools = [
+        <Tool
+            key="carimbo"
+            icon={
+                <span
+                    className="icon"
+                    style={{ color: MARKERS[prefs.stampColor] }}
+                >
+                    <Stamp shape={prefs.stamp} />
+                </span>
+            }
+            label="Carimbo"
+            onClick={() => setSheet('carimbo')}
+        />,
+        <Tool
+            key="cartela"
+            icon="personalizar"
+            label="Aparência"
+            onClick={() => setSheet('cartela')}
+        />,
+        <Tool
+            key="limpar"
+            icon="limpar"
+            label="Limpar"
+            onClick={() => setSheet('limpar')}
+        />,
+    ];
+
+    const bingo = (
+        <Tool
+            key="bingo"
+            icon="bingo"
+            label="BINGO!"
+            className="pri"
+            disabled={!!host && !host.on}
+            onClick={shout}
+        />
     );
 
     return (
@@ -272,7 +277,13 @@ export default function Marcar() {
                     <HelpButton route="marcar" />
                 </div>
             </header>
-            <main className={cx('wrap play', showAll && 'all')}>
+            <main
+                className={cx(
+                    'wrap play',
+                    showAll && 'all',
+                    cards.length > 1 && 'many',
+                )}
+            >
                 {cards.length > 1 && (
                     <CardTabs
                         cards={cards}
@@ -281,7 +292,6 @@ export default function Marcar() {
                     />
                 )}
                 {host && <CallBar host={host} />}
-                {showAll && <Tools count={COMMON_TOOLS}>{commonTools}</Tools>}
                 <div className="mygrid">
                     {shown.map((c) => (
                         <PlayCard
@@ -290,27 +300,14 @@ export default function Marcar() {
                             prefs={prefs}
                             host={host}
                             showAll={showAll}
-                            placing={placing === c.id}
-                            onPlace={(on) => setPlacing(on ? c.id : '')}
-                        >
-                            {!showAll && commonTools}
-                        </PlayCard>
+                            tools={showAll ? [] : [...tools, bingo]}
+                        />
                     ))}
                 </div>
                 {host?.on && host.recap.on && (
                     <RecapBox card={card} host={host} onAsk={askRecap} />
                 )}
-                {!showAll && (
-                    <div className="bingobar">
-                        <button
-                            className="pri cta"
-                            disabled={!!host && !host.on}
-                            onClick={shout}
-                        >
-                            BINGO!
-                        </button>
-                    </div>
-                )}
+                {showAll && <Tools count={tools.length}>{tools}</Tools>}
             </main>
             {sheet === 'carimbo' && (
                 <StampSheet
@@ -343,7 +340,7 @@ export default function Marcar() {
                     </p>
                 </ConfirmSheet>
             )}
-            {host && <PlayerModal onPlace={() => setPlacing(card.id)} />}
+            {host && <PlayerModal />}
             {shouting && (
                 <BingoScreen card={card} onClose={() => setShouting(false)} />
             )}

@@ -117,8 +117,7 @@ export default function Home() {
                         }
                     >
                         Vai só jogar? Marque no celular a sua cartela, de
-                        qualquer bingo. Também dá para marcar as bolas que já
-                        saíram.
+                        qualquer bingo.
                     </Path>
                 </div>
                 <div className="joinbar">

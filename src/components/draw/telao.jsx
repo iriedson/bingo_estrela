@@ -4,7 +4,7 @@ import { toggleAuto } from '../../lib/draw.js';
 import { useApp } from '../../lib/store.js';
 import { shakeAndDraw } from '../shaker/actions.js';
 import { Shaker } from '../shaker/shaker.jsx';
-import { BigBall, Board, CallTip, drawnSummary, toggleTips } from './board.jsx';
+import { BigBall, Board, drawnSummary, toggleTips } from './board.jsx';
 
 // Nem todo aparelho permite tela cheia. Sem ela, o telão ocupa a página.
 const enterFullscreen = () =>
@@ -75,10 +75,7 @@ export function Telao({
                     {side}
                     <BigBall ball={game.drawn.at(-1)} total={game.total} />
                 </div>
-                <div className="box">
-                    <Board game={game} nstar={nstar} onToggle={onToggle} huge />
-                    <CallTip game={game} />
-                </div>
+                <Board game={game} nstar={nstar} onToggle={onToggle} huge />
             </div>
         </div>
     );

@@ -2,30 +2,35 @@ import React from 'react';
 import {
     BigBall,
     Board,
-    CallTip,
+    CallToast,
     HistorySheet,
     TipsTool,
     drawnSummary,
     previousBalls,
 } from '../components/draw/board.jsx';
+import { Restart } from '../components/draw/restart.jsx';
 import { Telao, useTelao } from '../components/draw/telao.jsx';
-import { TotalSheet } from '../components/config.jsx';
-import { ConfirmSheet, Tool, Tools } from '../components/tools.jsx';
-import { clearPanel, setPanelTotal, togglePanelBall } from '../lib/panel.js';
-import { useApp } from '../lib/store.js';
+import { Tool, Tools } from '../components/tools.jsx';
+import { setPanel, togglePanelBall } from '../lib/panel.js';
 
 // Para quem sorteia com bolinhas de verdade anotar o que já saiu
-export default function Painel() {
-    const panel = useApp((s) => s.panel);
-    const [sheet, setSheet] = React.useState('');
+export default function Painel({ panel }) {
+    const [showHistory, setShowHistory] = React.useState(false);
     const telao = useTelao();
     const previous = previousBalls(panel);
-    const close = () => setSheet('');
 
     return (
         <main className="wrap fit">
             <div className="mh">
-                <h1>Painel de bolas</h1>
+                <div>
+                    <h1>Painel de bolas</h1>
+                    <p>{panel.total} bolas</p>
+                </div>
+                <Restart
+                    text="Os números marcados serão apagados."
+                    onRestart={() => setPanel({ drawn: [] })}
+                    onRules={() => setPanel({ drawn: [], on: false })}
+                />
             </div>
             <div className="mesa one">
                 <div className="mleft hand">
@@ -41,51 +46,26 @@ export default function Painel() {
                                     ? `Anteriores: ${previous}`
                                     : 'Toque nos números que saírem.'}
                             </p>
-                            <CallTip game={panel} />
                         </div>
                     </div>
-                    <Tools count={5}>
-                        <Tool
-                            icon="bolas"
-                            label={`${panel.total} bolas`}
-                            onClick={() => setSheet('total')}
-                        />
+                    <Tools count={3}>
                         <Tool
                             icon="historico"
                             label="Histórico"
-                            onClick={() => setSheet('historico')}
+                            onClick={() => setShowHistory(true)}
                         />
                         <TipsTool slot="panel" game={panel} />
                         <Tool icon="telao" label="Telão" onClick={telao.open} />
-                        <Tool
-                            icon="limpar"
-                            label="Limpar"
-                            disabled={!panel.drawn.length}
-                            onClick={() => setSheet('limpar')}
-                        />
                     </Tools>
                     <Board game={panel} onToggle={togglePanelBall} />
                 </div>
             </div>
-            {sheet === 'total' && (
-                <TotalSheet
-                    value={panel.total}
-                    onChange={setPanelTotal}
-                    onClose={close}
+            <CallToast game={panel} />
+            {showHistory && (
+                <HistorySheet
+                    game={panel}
+                    onClose={() => setShowHistory(false)}
                 />
-            )}
-            {sheet === 'historico' && (
-                <HistorySheet game={panel} onClose={close} />
-            )}
-            {sheet === 'limpar' && (
-                <ConfirmSheet
-                    title="Limpar painel"
-                    action="Limpar"
-                    onConfirm={clearPanel}
-                    onClose={close}
-                >
-                    <p>Todos os números marcados serão apagados.</p>
-                </ConfirmSheet>
             )}
             {telao.isOpen && (
                 <Telao

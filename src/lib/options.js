@@ -33,6 +33,19 @@ export const INKS = {
     pata: 'Patinha',
 };
 
+export const ANIMALS = {
+    tintaGato: 'Gato',
+    tintaCachorro: 'Cachorro',
+    tintaCoelho: 'Coelho',
+    tintaUrso: 'Urso',
+    tintaPorco: 'Porco',
+    tintaSapo: 'Sapo',
+    tintaCoruja: 'Coruja',
+    tintaPinto: 'Pintinho',
+    tintaPeixe: 'Peixe',
+    tintaBorboleta: 'Borboleta',
+};
+
 export const PIECES = {
     feijao: 'Feijão',
     preto: 'Feijão preto',
@@ -59,7 +72,8 @@ export const EMOJIS = {
     foguinho: ['🔥', 'Foguinho'],
 };
 
-export const isColored = (stamp) => stamp in INKS || stamp === 'ficha';
+export const isColored = (stamp) =>
+    stamp in INKS || stamp in ANIMALS || stamp === 'ficha';
 
 export const PAPERS = {
     liso: 'Liso',

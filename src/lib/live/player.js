@@ -104,10 +104,13 @@ function updateStars(card, host, playing) {
         }
     }
 
+    const placed = card.placed.slice(0, earned);
+
     return {
         seen: [...card.seen, ...missions.map((m) => m.n)].slice(-MAX_SEEN),
         got: earned,
-        placed: card.placed.slice(0, earned),
+        placed,
+        lost: Math.min(card.lost || 0, earned - placed.length),
         fresh: false,
     };
 }

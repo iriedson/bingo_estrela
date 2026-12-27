@@ -36,7 +36,7 @@ export function Toasts({ hideHost }) {
 }
 
 // Avisos do jogo online: uma missão que saiu ou uma estrela recebida
-export function PlayerModal({ onPlace }) {
+export function PlayerModal() {
     const modal = useUI((s) => s.modals[0]);
 
     if (!modal) {
@@ -61,11 +61,7 @@ export function PlayerModal({ onPlace }) {
                 <div className="sball">
                     <StarIcon />
                 </div>
-                {isMission ? (
-                    <Mission {...modal} />
-                ) : (
-                    <Gift onPlace={onPlace} />
-                )}
+                {isMission ? <Mission {...modal} /> : <Gift />}
             </div>
         </div>
     );
@@ -86,23 +82,15 @@ const Mission = ({ n, q }) => (
     </>
 );
 
-const Gift = ({ onPlace }) => (
+const Gift = () => (
     <>
         <div className="kick">Parabéns!</div>
         <h2 id="modal-title">Você ganhou uma estrela!</h2>
-        <p>Ela vale qualquer número da sua cartela.</p>
+        <p>Escolha agora um número da sua cartela para marcar.</p>
         <div className="acts">
-            <button
-                autoFocus
-                className="pri"
-                onClick={() => {
-                    closeModal();
-                    onPlace();
-                }}
-            >
-                Colocar agora
+            <button autoFocus className="pri" onClick={closeModal}>
+                Escolher o número
             </button>
-            <button onClick={closeModal}>Depois</button>
         </div>
     </>
 );
