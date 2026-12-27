@@ -58,59 +58,66 @@ export function BigBall({ ball, total }) {
     );
 }
 
-export function Board({ game, nstar = 0, onToggle, huge }) {
+const Ball = ({ ball, drawn, onToggle }) => {
+    const Tag = onToggle ? 'button' : 'span';
+    const isDrawn = drawn.includes(ball);
+
+    return (
+        <Tag
+            className={cx(
+                'bl',
+                isStar(ball) && 's',
+                isDrawn && (ball === drawn.at(-1) ? 'new' : 'on'),
+            )}
+            aria-pressed={onToggle && isDrawn}
+            onClick={onToggle && (() => onToggle(ball))}
+        >
+            {Math.abs(ball)}
+        </Tag>
+    );
+};
+
+export function Board({ game, nstar = 0, onToggle }) {
     const { drawn, total } = game;
     const perRow = total / 5;
     const half = Math.ceil(perRow / 2);
-    const last = drawn.at(-1);
 
-    const renderBall = (ball) => {
-        const isDrawn = drawn.includes(ball);
+    const groups = BINGO.map((letter, row) => [
+        letter,
+        Array.from({ length: perRow }, (_, i) => row * perRow + i + 1),
+    ]);
 
-        const Tag = onToggle ? 'button' : 'span';
-
-        return (
-            <Tag
-                key={ball}
-                className={cx(
-                    'bl',
-                    isStar(ball) && 's',
-                    isDrawn && (ball === last ? 'new' : 'on'),
-                )}
-                aria-pressed={onToggle && isDrawn}
-                onClick={onToggle && (() => onToggle(ball))}
-            >
-                {Math.abs(ball)}
-            </Tag>
-        );
-    };
+    if (nstar) {
+        groups.push(['★', Array.from({ length: nstar }, (_, i) => -(i + 1))]);
+    }
 
     return (
-        <div className="scroll">
+        <div className="boardbox">
             <div
-                className={cx('board', huge && 'huge')}
+                className="board"
                 style={{
                     '--per': perRow,
-                    '--rows': 5 + Math.ceil(nstar / perRow),
                     '--half': half,
-                    '--starrows': Math.ceil(nstar / perRow),
-                    '--starhalf': Math.ceil(nstar / half),
+                    '--groups': groups.length,
+                    '--rows': 5 + Math.ceil(nstar / perRow),
+                    '--halfrows': 10 + Math.ceil(nstar / half),
                 }}
             >
-                {BINGO.map((letter, row) => (
-                    <React.Fragment key={letter}>
-                        <div className="h">{letter}</div>
-                        {Array.from({ length: perRow }, (_, i) =>
-                            renderBall(row * perRow + i + 1),
-                        )}
-                    </React.Fragment>
-                ))}
-                {nstar > 0 && (
-                    <div className="h st" aria-label="Estrelas">
-                        ★
+                {groups.map(([name, balls]) => (
+                    <div key={name} className="group">
+                        <b>{name}</b>
+                        <div>
+                            {balls.map((ball) => (
+                                <Ball
+                                    key={ball}
+                                    ball={ball}
+                                    drawn={drawn}
+                                    onToggle={onToggle}
+                                />
+                            ))}
+                        </div>
                     </div>
-                )}
-                {Array.from({ length: nstar }, (_, i) => renderBall(-(i + 1)))}
+                ))}
             </div>
         </div>
     );

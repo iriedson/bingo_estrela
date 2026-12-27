@@ -1,5 +1,7 @@
 import React from 'react';
+import { go } from '../../lib/router.js';
 import { Icon } from '../icons.jsx';
+import { ConfirmSheet } from '../tools.jsx';
 import { OptionButton, Sheet, TextIcon } from '../ui.jsx';
 
 const CHOICES = {
@@ -7,8 +9,7 @@ const CHOICES = {
     rules: ['conferir', 'Mudar as regras', 'Volta para as escolhas do início'],
 };
 
-// Fica no topo da página, longe do botão de sortear
-export function Restart({ text, onRestart, onRules }) {
+function Restart({ text, onRestart, onRules }) {
     const [open, setOpen] = React.useState(false);
 
     const choice = (key, run) => {
@@ -58,3 +59,50 @@ export function Restart({ text, onRestart, onRules }) {
         </>
     );
 }
+
+function Finish({ text, onEnd }) {
+    const [open, setOpen] = React.useState(false);
+
+    const finish = () => {
+        onEnd();
+        go('');
+    };
+
+    return (
+        <>
+            <button onClick={() => setOpen(true)}>Encerrar</button>
+            {open && (
+                <ConfirmSheet
+                    title="Encerrar o bingo?"
+                    action="Encerrar"
+                    onConfirm={finish}
+                    onClose={() => setOpen(false)}
+                >
+                    <p>{text}</p>
+                </ConfirmSheet>
+            )}
+        </>
+    );
+}
+
+// Ficam no topo da página, longe do botão de sortear. Mudar as regras também
+// encerra, mas continua na mesma página.
+export const EndButtons = ({
+    restartText,
+    endText,
+    onRestart,
+    onEnd,
+    onRules,
+}) => (
+    <div className="ends">
+        <Restart
+            text={restartText}
+            onRestart={onRestart}
+            onRules={() => {
+                onEnd();
+                onRules?.();
+            }}
+        />
+        <Finish text={endText} onEnd={onEnd} />
+    </div>
+);

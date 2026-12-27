@@ -1,5 +1,5 @@
 import { app, toast } from './store.js';
-import { EMOJIS, THEMES } from './options.js';
+import { MARKERS, MIXED_COLOR, MIXES, THEMES } from './options.js';
 import { cardOf, colsToRows, randomId } from './cards.js';
 
 const MAX_SAVED = 12;
@@ -153,10 +153,10 @@ export function tapCard(id, v, withStar) {
         c.marks = toggle(c.marks, v);
 
         if (c.marks.includes(v)) {
-            c.stamps[v] =
-                stamp === 'mix'
-                    ? [randomKey(EMOJIS), stampColor]
-                    : [stamp, stampColor];
+            c.stamps[v] = [
+                stamp in MIXES ? randomKey(MIXES[stamp][1]) : stamp,
+                stampColor === MIXED_COLOR ? randomKey(MARKERS) : stampColor,
+            ];
         }
     });
 }

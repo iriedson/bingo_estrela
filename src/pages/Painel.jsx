@@ -8,7 +8,7 @@ import {
     drawnSummary,
     previousBalls,
 } from '../components/draw/board.jsx';
-import { Restart } from '../components/draw/restart.jsx';
+import { EndButtons } from '../components/draw/restart.jsx';
 import { Telao, useTelao } from '../components/draw/telao.jsx';
 import { Tool, Tools } from '../components/tools.jsx';
 import { setPanel, togglePanelBall } from '../lib/panel.js';
@@ -26,10 +26,11 @@ export default function Painel({ panel }) {
                     <h1>Painel de bolas</h1>
                     <p>{panel.total} bolas</p>
                 </div>
-                <Restart
-                    text="Os números marcados serão apagados."
+                <EndButtons
+                    restartText="Os números marcados serão apagados."
+                    endText="Os números marcados serão apagados."
                     onRestart={() => setPanel({ drawn: [] })}
-                    onRules={() => setPanel({ drawn: [], on: false })}
+                    onEnd={() => setPanel({ drawn: [], on: false })}
                 />
             </div>
             <div className="mesa one">

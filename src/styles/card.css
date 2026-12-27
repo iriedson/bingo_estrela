@@ -191,6 +191,25 @@
     background: #fff;
 }
 
+.stampmix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4%;
+    width: 100%;
+}
+
+.spick.mixes {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.spick.mixes button {
+    aspect-ratio: auto;
+    display: grid;
+    gap: 4px;
+    color: #1b1414;
+    font-size: 12px;
+}
+
 .spick button[aria-pressed='true'] {
     border-color: var(--red);
     box-shadow: 0 0 0 2px var(--red);

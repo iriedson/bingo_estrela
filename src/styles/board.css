@@ -1,0 +1,135 @@
+.boardbox {
+    container-type: size;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* --cell é a maior bolinha que cabe na largura e na altura */
+.board {
+    --max: 48px;
+    --head: 30px;
+    --gap: 3px;
+    --pad: 1px;
+    --space: 3px;
+    --cols: var(--per);
+    --lines: var(--rows);
+    --cell: max(
+        15px,
+        min(
+            var(--max),
+            (100cqw - var(--head) - 8px) / var(--cols) - var(--gap),
+            (100cqh - var(--groups) * (2 * var(--pad) + var(--space))) /
+                var(--lines) - var(--gap)
+        )
+    );
+    display: grid;
+    gap: var(--space);
+    width: min(100%, var(--head) + var(--cols) * (var(--cell) + 28px));
+    margin: 0 auto;
+}
+
+.group {
+    display: grid;
+    grid-template-columns: var(--head) minmax(0, 1fr);
+    gap: 4px;
+    border-radius: 9px;
+    background: var(--panel);
+    overflow: hidden;
+}
+
+.group > b {
+    display: grid;
+    place-items: center;
+    background: var(--red);
+    color: #fff;
+    font: 400 calc(var(--head) * 0.64) / 1 'Lilita One';
+}
+
+.group > div {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    justify-items: center;
+    gap: var(--gap) 0;
+    padding: calc(var(--pad) + var(--gap) / 2) 0;
+}
+
+.bl {
+    display: grid;
+    place-items: center;
+    width: var(--cell);
+    height: var(--cell);
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--ink);
+    font: 700 max(11px, var(--cell) * 0.44) / 1 Rubik;
+    letter-spacing: -0.03em;
+}
+
+.bl:is(.on, .new) {
+    background:
+        radial-gradient(
+            circle at 34% 26%,
+            rgba(255, 255, 255, 0.4),
+            transparent 42%
+        ),
+        var(--ball);
+}
+
+.bl.on {
+    --ball: var(--red);
+    color: #fff;
+}
+
+.bl.new {
+    --ball: var(--yel);
+    color: #2a1a00;
+    box-shadow: 0 0 0 2px var(--red);
+}
+
+.bl.s {
+    box-shadow: inset 0 0 0 1.5px #e2a400;
+}
+
+.bl.s.on {
+    --ball: #ffe7a3;
+    color: #5a3a00;
+}
+
+/* em tela estreita com altura sobrando, cada letra ocupa duas linhas */
+@container (max-width: 560px) and (min-height: 270px) {
+    .board {
+        --cols: var(--half);
+        --lines: var(--halfrows);
+    }
+}
+
+@media (max-width: 899px) {
+    .board {
+        --head: 24px;
+        --gap: 2px;
+    }
+}
+
+.telao .board {
+    --max: 110px;
+    --head: clamp(24px, 5vw, 64px);
+    --space: 6px;
+    --pad: 2px;
+}
+
+.telao .group > b {
+    background: var(--yel);
+    color: #2a1a00;
+}
+
+.telao .group {
+    background: var(--bg);
+}
+
+.telao .bl:not(.on, .new) {
+    background: color-mix(in srgb, var(--ink) 8%, var(--bg));
+}

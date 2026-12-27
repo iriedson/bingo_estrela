@@ -72,8 +72,18 @@ export const EMOJIS = {
     foguinho: ['🔥', 'Foguinho'],
 };
 
-export const isColored = (stamp) =>
-    stamp in INKS || stamp in ANIMALS || stamp === 'ficha';
+const STAMPS = { ...INKS, ...ANIMALS, ...PIECES, ...EMOJIS };
+
+// Sortidos: cada número marcado ganha um dos desenhos
+export const MIXES = {
+    mixTudo: ['Tudo', STAMPS],
+    mixTinta: ['Tinta', INKS],
+    mixAnimais: ['Animais', ANIMALS],
+    mixGraos: ['Grãos', PIECES],
+    mix: ['Emojis', EMOJIS],
+};
+
+export const MIXED_COLOR = 'sortida';
 
 export const PAPERS = {
     liso: 'Liso',

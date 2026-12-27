@@ -166,10 +166,6 @@ button.link {
     padding: 0 20px;
 }
 
-.scroll {
-    overflow-x: auto;
-}
-
 .tl {
     color: var(--red);
     font-weight: 600;
@@ -254,8 +250,8 @@ button.link {
 
 .sw {
     display: grid;
-    grid-template-columns: repeat(auto-fill, 36px);
-    gap: 8px;
+    grid-template-columns: repeat(auto-fill, 34px);
+    gap: 5px;
 }
 
 .sw button {

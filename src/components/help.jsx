@@ -28,7 +28,9 @@ const TOPICS = [
             'Em Automático, escolha de quantos em quantos segundos sai uma ' +
                 'bola. No telão, a barra de espaço também sorteia.',
             'O sorteio fica salvo no aparelho: você pode abrir outra parte ' +
-                'do site e voltar depois. Para recomeçar, toque em Recomeçar.',
+                'do site e voltar depois. Para apagar as bolas e começar ' +
+                'outra vez, toque em Recomeçar. Para parar, toque em ' +
+                'Encerrar.',
             'Sorteia com bolinhas de verdade? Escolha Só marcar bolas e ' +
                 'toque nos números que saírem.',
             'O Histórico mostra todas as bolas na ordem em que saíram. O ' +
@@ -90,7 +92,8 @@ const TOPICS = [
         [
             'Toque nos números que saírem. Para desmarcar, toque de novo.',
             'Em Carimbo, escolha entre tinta, animais, feijão, milho, ' +
-                'ficha e emojis. No Sortido, cada número ganha um emoji diferente.',
+                'ficha e emojis. No Sortido, cada número ganha um desenho ' +
+                'diferente. Também dá para mudar a cor da tinta.',
             'Em Aparência, mude a cor, o fundo, as casas, a ordem dos ' +
                 'números e o lado das letras.',
             'Mudar a ordem é só visual: para fechar uma linha, vale a ' +

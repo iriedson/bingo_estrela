@@ -125,122 +125,21 @@
     white-space: nowrap;
 }
 
-.fit .scroll {
-    height: 100%;
-    min-height: 0;
-    overflow: auto hidden;
+.ends {
+    display: flex;
+    gap: 8px;
+    flex: none;
 }
 
-.fit .board {
-    height: 100%;
-    max-height: calc(var(--rows) * 64px);
-    grid-auto-rows: minmax(0, 1fr);
-}
-
-.fit .board .bl {
-    min-height: 0;
-}
-
-.mleft .scroll {
-    container-type: size;
-    overflow: hidden;
-}
-
-.mleft .board {
-    --head: 34px;
-    --gap: 5px;
-    --cols: var(--per);
-    --cell: min(48px, calc((100cqw - var(--head)) / var(--cols) - var(--gap)));
-    min-width: 0;
-    max-width: calc(var(--head) + var(--per) * 58px);
-    max-height: calc(var(--rows) * (var(--cell) + 10px));
-    margin: 0 auto;
-    gap: var(--gap);
-    align-content: space-between;
-    grid-template-columns: var(--head) repeat(var(--cols), minmax(0, 1fr));
-    grid-auto-rows: minmax(16px, var(--cell));
-}
-
-.mleft .board .h {
-    grid-column: 1;
-}
-
-.mleft .board .bl {
-    height: 100%;
-    aspect-ratio: 1;
-    justify-self: center;
-    border: 0;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--ink) 7%, var(--bg));
-    color: var(--ink);
-    letter-spacing: -0.03em;
-}
-
-.mleft .board .bl:is(.on, .new) {
-    background:
-        radial-gradient(
-            circle at 34% 26%,
-            rgba(255, 255, 255, 0.4),
-            transparent 42%
-        ),
-        var(--ball);
-}
-
-.mleft .board .bl.on {
-    --ball: var(--red);
-    color: #fff;
-}
-
-.mleft .board .bl.new {
-    --ball: var(--yel);
-    color: #2a1a00;
-    box-shadow: 0 0 0 2px var(--red);
-}
-
-.mleft .board .bl.s {
-    box-shadow: inset 0 0 0 1.5px #e2a400;
-}
-
-.mleft .board .bl.s.on {
-    --ball: #ffe7a3;
-    color: #5a3a00;
-}
-
-.mleft .board .h.st {
-    grid-row: span var(--starrows);
-}
-
-/* em tela estreita com altura sobrando, cada letra ocupa duas linhas */
-@container (max-width: 560px) and (min-height: 260px) {
-    .mleft .board {
-        --cols: var(--half);
-        max-height: none;
-    }
-    .mleft .board .h {
-        grid-row: span 2;
-    }
-    .mleft .board .h.st {
-        grid-row: span var(--starhalf);
-    }
-}
-
-.fit .telao .scroll {
-    height: auto;
-}
-
-.fit .telao .board {
-    height: auto;
-    max-height: none;
-    grid-auto-rows: clamp(22px, min(8.5vh, 5vw), 72px);
+.ends button {
+    padding-inline: 14px;
+    white-space: nowrap;
 }
 
 .again {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding-inline: 14px;
-    white-space: nowrap;
-    flex: none;
 }
 
 .mright {
@@ -464,11 +363,23 @@
         padding-block: 10px;
     }
     .mleft .shaker {
-        width: 120px;
+        width: 100px;
     }
     .mleft .big {
-        width: 120px;
-        height: 120px;
+        width: 100px;
+        height: 100px;
+    }
+    .mleft {
+        gap: 9px;
+    }
+    .mleft .draw {
+        padding-block: 8px;
+    }
+    .mleft .big b {
+        font-size: 28px;
+    }
+    .mleft .big span {
+        font-size: 40px;
     }
     .drawb {
         min-height: 50px;
@@ -496,6 +407,7 @@
         display: none;
     }
     .fit .steps {
+        grid-auto-columns: auto;
         flex: 1;
         min-width: 0;
         padding: 3px;
@@ -595,45 +507,28 @@
         grid-column: 2;
         justify-self: stretch;
     }
-    .mleft .board {
-        --head: 22px;
-        --gap: 3px;
-    }
-    .mleft .board .bl {
-        font-size: 12px;
-    }
-    .telao .board {
-        min-width: 0;
-        grid-template-columns: 20px repeat(var(--per), minmax(0, 1fr));
-        gap: 3px;
-        padding: 10px;
-    }
-    .telao .board .bl {
-        font-size: 12px;
-        border-radius: 6px;
-        border-width: 1px;
-        letter-spacing: -0.03em;
-    }
-    .fit .board .h {
-        font-size: 17px;
-    }
     .fit .steps button {
         gap: 5px;
         padding-inline: 2px;
         font-size: 14px;
     }
+    .fit .steps button:not([aria-current]) span {
+        display: none;
+    }
+    .ends button {
+        padding-inline: 12px;
+    }
+    .again {
+        width: 44px;
+        justify-content: center;
+    }
+    .again span {
+        display: none;
+    }
     .fit .steps i {
         width: 22px;
         height: 22px;
         line-height: 22px;
-    }
-    .steps + .again {
-        width: 44px;
-        padding: 0;
-        justify-content: center;
-    }
-    .steps + .again span {
-        display: none;
     }
 }
 
@@ -678,10 +573,23 @@
 }
 
 @media (max-width: 340px) {
+    .ends,
+    .fit .mh {
+        gap: 6px;
+    }
+    .ends button {
+        padding-inline: 8px;
+    }
+    .fit {
+        min-height: 510px;
+    }
     .fit .steps button {
         gap: 4px;
         padding-inline: 2px;
         font-size: 12px;
+    }
+    .fit .steps [aria-current] i {
+        display: none;
     }
     .mleft .last .cnt {
         font-size: 12px;

@@ -4,7 +4,13 @@ import { toggleAuto } from '../../lib/draw.js';
 import { useApp } from '../../lib/store.js';
 import { shakeAndDraw } from '../shaker/actions.js';
 import { Shaker } from '../shaker/shaker.jsx';
-import { BigBall, Board, drawnSummary, toggleTips } from './board.jsx';
+import {
+    BigBall,
+    Board,
+    drawnSummary,
+    previousBalls,
+    toggleTips,
+} from './board.jsx';
 
 // Nem todo aparelho permite tela cheia. Sem ela, o telão ocupa a página.
 const enterFullscreen = () =>
@@ -38,7 +44,8 @@ export function Telao({
     game,
     nstar,
     controls,
-    side,
+    shaker,
+    action,
     onToggle,
     onClose,
 }) {
@@ -53,6 +60,8 @@ export function Telao({
 
         return () => document.removeEventListener('keydown', onKey);
     }, [onClose]);
+
+    const previous = previousBalls(game);
 
     return (
         <div className="telao" role="dialog" aria-label="Telão do sorteio">
@@ -70,13 +79,15 @@ export function Telao({
                     <button onClick={onClose}>Sair</button>
                 </div>
             </div>
-            <div className="body">
-                <div className="side">
-                    {side}
-                    <BigBall ball={game.drawn.at(-1)} total={game.total} />
+            <div className="now">
+                {shaker}
+                <BigBall ball={game.drawn.at(-1)} total={game.total} />
+                <div>
+                    <p>{previous && `Anteriores: ${previous}`}</p>
+                    {action}
                 </div>
-                <Board game={game} nstar={nstar} onToggle={onToggle} huge />
             </div>
+            <Board game={game} nstar={nstar} onToggle={onToggle} />
         </div>
     );
 }
@@ -114,16 +125,20 @@ export function DrawTelao({ slot, game, onClose }) {
             nstar={starCount(game)}
             onClose={onClose}
             controls={
-                <>
-                    <button className="yel" disabled={!left} onClick={draw}>
-                        Sortear bola
-                    </button>
-                    <button onClick={() => toggleAuto(slot)}>
-                        {game.auto ? 'Pausar' : 'Automático'}
-                    </button>
-                </>
+                <button onClick={() => toggleAuto(slot)}>
+                    {game.auto ? 'Pausar' : 'Automático'}
+                </button>
             }
-            side={
+            action={
+                <button
+                    className="yel cta drawb"
+                    disabled={!left}
+                    onClick={draw}
+                >
+                    {left ? 'Sortear bola' : 'Todas as bolas saíram'}
+                </button>
+            }
+            shaker={
                 <Shaker
                     look={look}
                     left={left}

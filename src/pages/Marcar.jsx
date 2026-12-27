@@ -4,7 +4,7 @@ import { HelpButton } from '../components/help.jsx';
 import { CallBar, PlayerStatus, RecapBox } from '../components/live.jsx';
 import { CardStatus, MyCard } from '../components/mycard.jsx';
 import { PlayerModal } from '../components/notices.jsx';
-import { Stamp, StampSheet } from '../components/stamps.jsx';
+import { StampChoice, StampSheet } from '../components/stamps.jsx';
 import { EarnStarTool, PlaceStar } from '../components/starstamp.jsx';
 import { ConfirmSheet, Tool, Tools } from '../components/tools.jsx';
 import { cardKey } from '../lib/codes.js';
@@ -20,7 +20,7 @@ import {
     tapCard,
     updateCard,
 } from '../lib/mycards.js';
-import { MARKERS, THEMES } from '../lib/options.js';
+import { THEMES } from '../lib/options.js';
 import { go } from '../lib/router.js';
 import { useApp, useUI } from '../lib/store.js';
 
@@ -62,15 +62,15 @@ function CardTabs({ cards, open, onOpen }) {
     );
 }
 
-// Na tela de uma cartela só, tools são os ícones que vão junto do da estrela
-function PlayCard({ card, prefs, host, showAll, tools = [] }) {
+// tools e bingo só vêm na tela de uma cartela só
+function PlayCard({ card, prefs, host, showAll, tools = [], bingo }) {
     const { game } = card;
     const nstar = (host || game)?.nstar || 0;
     const earned = host ? host.stars[game.no] || 0 : card.earned;
     const locked = !!host && !host.on;
     const isPlacing = !locked && nstar > 0 && starsLeft(card, earned) > 0;
     const canEarn = nstar > 0 && !host;
-    const toolCount = tools.length + (canEarn ? 1 : 0);
+    const toolCount = tools.length + (canEarn ? 1 : 0) + (bingo ? 1 : 0);
 
     const onTap = (v) => {
         const withStar = isPlacing && !card.placed.includes(v);
@@ -118,6 +118,7 @@ function PlayCard({ card, prefs, host, showAll, tools = [] }) {
             )}
             {!isPlacing && toolCount > 0 && (
                 <Tools count={toolCount}>
+                    {tools}
                     {canEarn && (
                         <EarnStarTool
                             starKey={cardKey(card.cells)}
@@ -125,7 +126,7 @@ function PlayCard({ card, prefs, host, showAll, tools = [] }) {
                             onEarn={onEarn}
                         />
                     )}
-                    {tools}
+                    {bingo}
                 </Tools>
             )}
         </div>
@@ -213,11 +214,8 @@ export default function Marcar() {
         <Tool
             key="carimbo"
             icon={
-                <span
-                    className="icon"
-                    style={{ color: MARKERS[prefs.stampColor] }}
-                >
-                    <Stamp shape={prefs.stamp} />
+                <span className="icon">
+                    <StampChoice shape={prefs.stamp} color={prefs.stampColor} />
                 </span>
             }
             label="Carimbo"
@@ -239,7 +237,6 @@ export default function Marcar() {
 
     const bingo = (
         <Tool
-            key="bingo"
             icon="bingo"
             label="BINGO!"
             className="pri"
@@ -300,7 +297,8 @@ export default function Marcar() {
                             prefs={prefs}
                             host={host}
                             showAll={showAll}
-                            tools={showAll ? [] : [...tools, bingo]}
+                            tools={showAll ? [] : tools}
+                            bingo={!showAll && bingo}
                         />
                     ))}
                 </div>

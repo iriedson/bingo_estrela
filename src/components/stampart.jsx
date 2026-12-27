@@ -387,7 +387,6 @@ export const ART = {
     ficha: <Chip />,
     ...animalStamps,
     ...emojis,
-    mix: <Emoji>🎲</Emoji>,
     estrela: (
         <path
             d="M24 1.5l7 13 14.8 2.7-10.3 10.9 2 14.9L24 36.6 10.5 43l2-14.9L2.2 17.2 17 14.5z"

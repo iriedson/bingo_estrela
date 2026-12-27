@@ -26,12 +26,13 @@ const Steps = ({ current, game }) => (
         {STEPS.map(([step, name], i) => (
             <li key={step}>
                 <button
+                    aria-label={name}
                     aria-current={step === current ? 'step' : undefined}
                     disabled={step === 'sorteio' && !game.on}
                     onClick={() => go(step)}
                 >
                     <i>{i + 1}</i>
-                    {name}
+                    <span>{name}</span>
                 </button>
             </li>
         ))}

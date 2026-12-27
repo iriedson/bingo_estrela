@@ -1,18 +1,16 @@
 import React from 'react';
 import {
-    ANIMALS,
     CELLS,
-    EMOJIS,
     FONTS,
-    INKS,
     KINDS,
     LAYOUTS,
     MARKERS,
     MAX_STARS,
+    MIXED_COLOR,
+    MIXES,
     MODES,
     ORDERS,
     PAPERS,
-    PIECES,
     STAR_EVERY,
     THEMES,
     TOTALS,
@@ -147,8 +145,8 @@ function cleanMarker(saved) {
 
     marker.prefs = { ...defaultPrefs(), ...marker.prefs };
     fixOptions(marker.prefs, {
-        stamp: [{ ...INKS, ...ANIMALS, ...PIECES, ...EMOJIS, mix: 1 }, 'bola'],
-        stampColor: [MARKERS, 'vermelho'],
+        stamp: [{ ...MIXES.mixTudo[1], ...MIXES }, 'bola'],
+        stampColor: [{ ...MARKERS, [MIXED_COLOR]: 1 }, 'vermelho'],
         order: [ORDERS, 'original'],
         paper: [PAPERS, 'liso'],
         cell: [CELLS, 'quadrada'],

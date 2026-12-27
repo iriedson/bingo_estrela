@@ -111,10 +111,6 @@
     }
 }
 
-.telao .box {
-    width: 100%;
-}
-
 .gnums {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
@@ -177,11 +173,11 @@
     gap: 10px;
 }
 
-.win li {
+ul.win li {
     padding: 0;
 }
 
-.win li button {
+ul.win li button {
     width: 100%;
     display: flex;
     justify-content: space-between;

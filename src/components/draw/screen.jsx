@@ -19,11 +19,26 @@ import {
     drawnSummary,
     previousBalls,
 } from './board.jsx';
-import { Restart } from './restart.jsx';
+import { EndButtons } from './restart.jsx';
 import { StarPanel } from './stars.jsx';
 import { DrawTelao, useTelao } from './telao.jsx';
 
 const INTERVALS = [8, 10, 15, 20, 30, 45];
+
+const END_TEXTS = {
+    game: {
+        restartText:
+            'As bolas que já saíram e as marcas em Minha cartela serão ' +
+            'apagadas.',
+        endText:
+            'As bolas que já saíram serão apagadas. As cartelas continuam ' +
+            'salvas.',
+    },
+    draw: {
+        restartText: 'As bolas que já saíram serão apagadas.',
+        endText: 'As bolas que já saíram serão apagadas.',
+    },
+};
 
 function LookButton({ look }) {
     const other = look === 'globo' ? 'saco' : 'globo';
@@ -244,10 +259,9 @@ export function DrawScreen({
         restartDraw(slot);
     };
 
-    const changeRules = () => {
+    const end = () => {
         cancelDraw();
         endDraw(slot);
-        onRules();
     };
 
     const allPanels = [...panels];
@@ -276,14 +290,11 @@ export function DrawScreen({
             <div className="mh">
                 {title}
                 {steps}
-                <Restart
-                    text={
-                        slot === 'game'
-                            ? 'As bolas que já saíram e as marcas em Minha cartela serão apagadas.'
-                            : 'As bolas que já saíram serão apagadas.'
-                    }
+                <EndButtons
+                    {...END_TEXTS[slot]}
                     onRestart={restart}
-                    onRules={changeRules}
+                    onEnd={end}
+                    onRules={onRules}
                 />
             </div>
             <div className={cx('mesa', !hasTabs && 'one')}>

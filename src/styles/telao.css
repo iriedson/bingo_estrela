@@ -5,7 +5,8 @@
     background: var(--red);
     color: #fff;
     display: grid;
-    grid-template-rows: auto 1fr;
+    --size: min(25vh, 34vw, 260px);
+    grid-template-rows: auto auto minmax(140px, 1fr);
     padding: 18px;
     gap: 14px;
     overflow: auto;
@@ -23,45 +24,84 @@
     font-size: clamp(26px, 4vw, 44px);
 }
 
-.telao .body {
+.telao .now {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 24px;
+    grid-template-columns: auto auto minmax(0, 1fr);
     align-items: center;
+    gap: 12px 28px;
 }
 
-@media (max-width: 800px) {
-    .telao .body {
-        grid-template-columns: 1fr;
-        justify-items: center;
-    }
-}
-
-.telao .side {
+.telao .now > div:last-child {
     display: grid;
-    gap: 16px;
-    justify-items: center;
+    gap: 12px;
+    font-size: clamp(16px, 2vw, 26px);
+    font-weight: 700;
 }
 
 .telao .shaker {
-    width: min(28vw, 34vh, 300px);
+    width: auto;
+    height: var(--size);
 }
 
 .telao .big {
-    width: min(26vw, 36vh, 300px);
-    height: min(26vw, 36vh, 300px);
+    width: var(--size);
+    height: var(--size);
 }
 
 .telao .big b {
-    font-size: min(7vw, 9vh, 76px);
+    font-size: calc(var(--size) * 0.26);
 }
 
 .telao .big span {
-    font-size: min(10vw, 14vh, 110px);
+    font-size: calc(var(--size) * 0.4);
 }
 
-.telao .board {
-    background: rgba(255, 255, 255, 0.95);
-    padding: 14px;
-    border-radius: 20px;
+.telao .drawb {
+    width: 100%;
+    min-height: clamp(52px, 11vh, 96px);
+    font-size: clamp(24px, 3.4vw, 46px);
+}
+
+.telao .drawb:not(:disabled) {
+    box-shadow: 0 5px 0 color-mix(in srgb, var(--yel) 70%, #000);
+}
+
+@media (max-width: 700px) {
+    .telao .tt .bar {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+    }
+    .telao .tt .bar > button {
+        grid-column: auto;
+    }
+    .telao {
+        padding: 12px;
+        gap: 10px;
+    }
+    .telao .now {
+        grid-template-columns: 1fr 1fr;
+        justify-items: center;
+    }
+    .telao .now > div:last-child {
+        grid-column: 1/-1;
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-height: 620px) {
+    .telao {
+        --size: min(18vh, 30vw);
+        padding: 10px;
+        gap: 8px;
+    }
+    .telao .tt h2 {
+        font-size: 22px;
+    }
+    .telao .now p {
+        display: none;
+    }
+    .telao .drawb {
+        min-height: 46px;
+    }
 }

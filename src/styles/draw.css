@@ -88,69 +88,6 @@
     padding: 10px 12px;
 }
 
-.board {
-    display: grid;
-    grid-template-columns: 34px repeat(var(--per), minmax(0, 1fr));
-    gap: 4px;
-    min-width: calc(34px + var(--per) * 33px);
-}
-
-.board .h {
-    font: 400 22px/1 'Lilita One';
-    color: var(--red);
-    display: grid;
-    place-items: center;
-}
-
-.board .bl {
-    display: grid;
-    place-items: center;
-    min-height: 36px;
-    padding: 0;
-    border-radius: 8px;
-    border: 1.5px solid var(--line);
-    font: 700 15px Rubik;
-    background: var(--bg);
-    color: var(--mut);
-}
-
-.board .bl.on {
-    background: var(--red);
-    border-color: var(--red);
-    color: #fff;
-}
-
-.board .bl.new {
-    background: var(--yel);
-    border-color: var(--yel);
-    color: #2a1a00;
-}
-
-.board .bl.s {
-    border-style: dashed;
-}
-
-.board .bl.s.on {
-    background: #ffe7a3;
-    border: 1.5px solid #e2a400;
-    color: #5a3a00;
-}
-
-.board.huge {
-    gap: 6px;
-    min-width: calc(40px + var(--per) * 40px);
-}
-
-.board.huge .bl {
-    min-height: min(6.2vh, 64px);
-    font-size: clamp(16px, 2.4vw, 30px);
-    border-width: 2px;
-}
-
-.board.huge .h {
-    font-size: clamp(26px, 3.4vw, 44px);
-}
-
 ul.win {
     list-style: none;
     margin: 0;

@@ -192,11 +192,7 @@
     animation: shrink linear forwards;
 }
 
-.fit:has(.telao) .calltoast {
-    inset: auto 12px 24px;
-}
-
 .fit:has(.telao) .calltoast > div {
     max-width: 90vw;
-    zoom: 1.7;
+    zoom: 1.35;
 }
