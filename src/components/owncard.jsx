@@ -11,7 +11,8 @@ import {
 import { go } from '../lib/router.js';
 import { useApp } from '../lib/store.js';
 import { CardStatus, MyCard } from './mycard.jsx';
-import { StarStamp } from './starstamp.jsx';
+import { StarTools } from './starstamp.jsx';
+import { Tools } from './tools.jsx';
 import { Field } from './ui.jsx';
 
 function ChooseCard({ game, onAdd, onBack }) {
@@ -137,11 +138,13 @@ export function OwnCard({ game }) {
                 <MyCard card={card} prefs={prefs} onTap={onTap} />
             </div>
             {available > 0 && (
-                <StarStamp
-                    available={available}
-                    placing={isPlacing}
-                    onPlace={setPlacing}
-                />
+                <Tools count={1}>
+                    <StarTools
+                        available={available}
+                        placing={isPlacing}
+                        onPlace={setPlacing}
+                    />
+                </Tools>
             )}
         </>
     );

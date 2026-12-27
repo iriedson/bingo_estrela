@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { cx } from '../lib/cx.js';
 import { THEMES } from '../lib/options.js';
 import { qrSVG } from '../lib/qr.js';
@@ -15,9 +16,17 @@ export const StarIcon = () => (
 );
 
 export function Sheet({ title, onClose, onBack, footer, children }) {
+    const background = React.useRef(null);
+
     React.useEffect(() => {
+        // Com uma janela sobre a outra, Esc fecha só a de cima
         const onKey = (e) => {
-            if (e.key === 'Escape') {
+            const sheets = document.querySelectorAll('.sheetbg');
+
+            if (
+                e.key === 'Escape' &&
+                background.current === sheets[sheets.length - 1]
+            ) {
                 (onBack || onClose)();
             }
         };
@@ -27,8 +36,9 @@ export function Sheet({ title, onClose, onBack, footer, children }) {
         return () => document.removeEventListener('keydown', onKey);
     }, [onClose, onBack]);
 
-    return (
+    return createPortal(
         <div
+            ref={background}
             className="sheetbg"
             role="dialog"
             aria-modal="true"
@@ -54,7 +64,8 @@ export function Sheet({ title, onClose, onBack, footer, children }) {
                 <div className="shb">{children}</div>
                 {footer && <footer className="shf">{footer}</footer>}
             </div>
-        </div>
+        </div>,
+        document.body,
     );
 }
 

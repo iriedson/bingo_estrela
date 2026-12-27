@@ -258,12 +258,6 @@ button.link {
     gap: 8px;
 }
 
-.stamps .sw {
-    grid-template-columns: repeat(8, minmax(0, 36px));
-    width: 100%;
-    justify-content: center;
-}
-
 .sw button {
     aspect-ratio: 1;
     min-height: 0;

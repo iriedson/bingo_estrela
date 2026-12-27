@@ -44,7 +44,7 @@ function ModeSheet({ value, onChange, onClose }) {
     );
 }
 
-function TotalSheet({ value, onChange, onClose }) {
+export function TotalSheet({ value, onChange, onClose }) {
     return (
         <Sheet
             title="Quantidade de bolas"

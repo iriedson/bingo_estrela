@@ -1,12 +1,12 @@
 import React from 'react';
-import { cx } from '../lib/cx.js';
 import { starOfCode } from '../lib/codes.js';
 import { toast } from '../lib/store.js';
 import { Field, Sheet } from './ui.jsx';
 import { Stamp } from './stamps.jsx';
+import { Tool } from './tools.jsx';
 
 // Sem onEarn, as estrelas chegam sozinhas e o botão do código não aparece
-export function StarStamp({
+export function StarTools({
     available,
     placing,
     onPlace,
@@ -19,23 +19,27 @@ export function StarStamp({
 
     return (
         <>
-            <div className="bar">
-                <button
-                    className={cx('starbtn', placing && 'on')}
-                    aria-pressed={placing}
-                    disabled={disabled || !available}
-                    onClick={() => onPlace(!placing)}
-                >
-                    <Stamp shape="estrela" />
-                    {placing ? 'Toque no número' : 'Usar estrela'}
-                    <b>{available}</b>
-                </button>
-                {onEarn && (
-                    <button disabled={disabled} onClick={() => setAsking(true)}>
-                        Ganhei estrela
-                    </button>
-                )}
-            </div>
+            <Tool
+                icon={
+                    <span className="icon">
+                        <Stamp shape="estrela" />
+                    </span>
+                }
+                label={placing ? 'Toque no número' : 'Usar estrela'}
+                badge={available}
+                on={placing}
+                aria-pressed={placing}
+                disabled={disabled || !available}
+                onClick={() => onPlace(!placing)}
+            />
+            {onEarn && (
+                <Tool
+                    icon="novaestrela"
+                    label="Ganhei estrela"
+                    disabled={disabled}
+                    onClick={() => setAsking(true)}
+                />
+            )}
             {asking && (
                 <CodeSheet
                     starKey={starKey}

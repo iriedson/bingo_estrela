@@ -1,62 +1,95 @@
-import { MARKERS, SHAPES } from '../lib/options.js';
-import { ART } from './stampart.jsx';
-import { Swatches } from './ui.jsx';
 import { cx } from '../lib/cx.js';
+import { EMOJIS, INKS, MARKERS, PIECES, isColored } from '../lib/options.js';
+import { ART } from './stampart.jsx';
+import { DoneButton, Field, Sheet, Swatches } from './ui.jsx';
 
 export const Stamp = ({ shape }) => (
     <svg
-        className="stamp"
+        className={cx('stamp', shape in INKS && 'ink')}
         viewBox="0 0 48 48"
         fill="currentColor"
         aria-hidden="true"
     >
-        {ART[shape].art}
+        {ART[shape]}
     </svg>
 );
 
-export function Stamped({ shape, color, children }) {
-    const { dy, dark } = ART[shape];
-    const style = dy ? { transform: `translateY(${dy}%)` } : undefined;
+// Cada número tem a sua inclinação, como em marcas feitas à mão
+const tilt = (value) => ((value * 37) % 31) - 15;
+
+function numberClass(shape) {
+    if (shape === 'ficha') {
+        return 'num';
+    }
+
+    return shape in INKS || shape === 'estrela' ? 'num dk' : 'num mini';
+}
+
+export function Stamped({ shape, color, value }) {
+    const number = numberClass(shape);
+    const straight = shape in EMOJIS || shape === 'estrela';
 
     return (
         <>
-            <span className="stp" style={{ color }}>
+            <span
+                className={cx('stp', number === 'num mini' && 'low')}
+                style={{ color, rotate: straight ? '' : `${tilt(value)}deg` }}
+            >
                 <Stamp shape={shape} />
             </span>
-            <span className={cx('num', dark && 'dk')} style={style}>
-                {children}
-            </span>
+            <span className={number}>{value}</span>
         </>
     );
 }
 
-const CHOICES = Object.entries({ mix: 'Sortido', ...SHAPES });
+const emojiNames = Object.entries(EMOJIS).map(([key, [, name]]) => [key, name]);
 
-export function StampPicker({ shape, color, onShape, onColor }) {
+const GROUPS = [
+    ['Carimbos', Object.entries(INKS)],
+    ['Feijão, milho e ficha', Object.entries(PIECES)],
+    ['Emojis', [...emojiNames, ['mix', 'Sortido']]],
+];
+
+export function StampSheet({ shape, color, onShape, onColor, onClose }) {
     return (
-        <div className="stamps">
-            <div className="spick" role="group" aria-label="Carimbo">
-                {CHOICES.map(([key, name]) => (
-                    <button
-                        key={key}
-                        aria-label={`Carimbo ${name}`}
-                        title={name}
-                        aria-pressed={key === shape}
-                        style={{ color: MARKERS[color] }}
-                        onClick={() => onShape(key)}
-                    >
-                        <Stamp shape={key} />
-                    </button>
-                ))}
-            </div>
-            {shape !== 'mix' && (
-                <Swatches
-                    colors={MARKERS}
-                    value={color}
-                    label="Cor do carimbo"
-                    onChange={onColor}
-                />
+        <Sheet
+            title="Carimbo"
+            onClose={onClose}
+            footer={<DoneButton onClick={onClose} />}
+        >
+            {GROUPS.map(([label, stamps]) => (
+                <Field as="div" key={label} label={label}>
+                    <div className="spick" role="group" aria-label={label}>
+                        {stamps.map(([key, name]) => (
+                            <button
+                                key={key}
+                                aria-label={name}
+                                title={name}
+                                aria-pressed={key === shape}
+                                style={{ color: MARKERS[color] }}
+                                onClick={() => onShape(key)}
+                            >
+                                <Stamp shape={key} />
+                            </button>
+                        ))}
+                    </div>
+                    {label === 'Emojis' && shape === 'mix' && (
+                        <p className="small">
+                            Sortido: cada número ganha um emoji diferente.
+                        </p>
+                    )}
+                </Field>
+            ))}
+            {isColored(shape) && (
+                <Field as="div" label="Cor do carimbo">
+                    <Swatches
+                        colors={MARKERS}
+                        value={color}
+                        label="Cor do carimbo"
+                        onChange={onColor}
+                    />
+                </Field>
             )}
-        </div>
+        </Sheet>
     );
 }

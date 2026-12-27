@@ -22,11 +22,15 @@ const TOPICS = [
         'Sorteador',
         [
             'Escolha o tipo de bingo e toque em Começar sorteio. As ' +
-                'regras ficam travadas até você encerrar.',
+                'regras ficam travadas até você tocar em Novo sorteio.',
             'Toque em Sortear bola ou arraste o globo ou o saco para ' +
                 'chacoalhar. No automático, as bolas saem sozinhas.',
-            'Se marcar um número errado, toque nele no painel para ' +
-                'corrigir. No telão, a barra de espaço também sorteia.',
+            'Em Automático, escolha de quantos em quantos segundos sai uma ' +
+                'bola. No telão, a barra de espaço também sorteia.',
+            'O sorteio fica salvo no aparelho: você pode abrir outra parte ' +
+                'do site e voltar depois. Para recomeçar, toque em Novo sorteio.',
+            'Sorteia com bolinhas de verdade? Use o Painel de bolas, no ' +
+                'Marcador.',
             'O Histórico mostra todas as bolas na ordem em que saíram. O ' +
                 'botão ⇄ troca o globo pelo saco.',
             'Em Dicas, os números famosos mostram o bordão, como “Dois ' +
@@ -55,8 +59,7 @@ const TOPICS = [
             'No celular, cada pessoa entra pelo QR Code ou pelo código. ' +
                 'Combine antes o número da cartela de cada um, para ninguém ' +
                 'repetir.',
-            'Quando sai uma estrela, a missão abre no lugar da ' +
-                'conferência, e as abas alternam entre as duas. Para dar a ' +
+            'Quando sai uma estrela, a missão abre sozinha. Para dar a ' +
                 'estrela, toque no número da cartela e diga o código à ' +
                 'pessoa. Ela digita em Ganhei estrela. Em cartela de papel, ' +
                 'basta marcar o número.',
@@ -85,10 +88,10 @@ const TOPICS = [
         ['marcar'],
         'Marcar a cartela',
         [
-            'Escolha um carimbo e toque nos números que saírem. Para ' +
-                'desmarcar, toque de novo. No Sortido, cada número ganha um ' +
-                'desenho diferente.',
-            'Em Personalizar, mude a cor, o fundo, as casas, a ordem dos ' +
+            'Toque nos números que saírem. Para desmarcar, toque de novo.',
+            'Em Carimbo, escolha entre tinta, feijão, milho, ficha e ' +
+                'emojis. No Sortido, cada número ganha um emoji diferente.',
+            'Em Aparência, mude a cor, o fundo, as casas, a ordem dos ' +
                 'números e o lado das letras.',
             'Mudar a ordem é só visual: para fechar uma linha, vale a ' +
                 'ordem original. Os números de uma linha completa ficam com ' +
@@ -98,13 +101,15 @@ const TOPICS = [
         ],
     ],
     [
-        ['marcador'],
+        ['marcador', 'painel'],
         'Marcador',
         [
             'Guarde aqui cartelas de qualquer bingo: por QR Code, por ' +
                 'foto ou digitando os números.',
             'Na foto, use boa luz, deixe a cartela reta e confira os ' +
                 'números antes de salvar.',
+            'O Painel de bolas é para quem sorteia com bolinhas de verdade: ' +
+                'toque nos números para anotar o que já saiu.',
             'Com mais de uma cartela, Marcar todas mostra todas na mesma tela.',
         ],
     ],

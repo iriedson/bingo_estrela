@@ -1,5 +1,5 @@
 import { app, toast } from './store.js';
-import { MARKERS, SHAPES, THEMES } from './options.js';
+import { EMOJIS, THEMES } from './options.js';
 import { cardOf, colsToRows, randomId } from './cards.js';
 
 const MAX_SAVED = 12;
@@ -38,6 +38,13 @@ export const freshMarks = () => ({
     earned: 0,
     bingoAt: 0,
 });
+
+export const clearMarks = (cards) =>
+    cards.forEach(({ id }) =>
+        updateCard(id, (card) => {
+            Object.assign(card, freshMarks());
+        }),
+    );
 
 export function canAddCard() {
     if (app.get().marker.cards.length < MAX_SAVED) {
@@ -137,7 +144,7 @@ export function tapCard(id, v, withStar) {
         if (c.marks.includes(v)) {
             c.stamps[v] =
                 stamp === 'mix'
-                    ? [randomKey(SHAPES), randomKey(MARKERS)]
+                    ? [randomKey(EMOJIS), stampColor]
                     : [stamp, stampColor];
         }
     });

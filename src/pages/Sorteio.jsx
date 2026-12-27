@@ -1,32 +1,21 @@
 import React from 'react';
 import { CheckCards, useScores } from '../components/check.jsx';
 import { DrawScreen } from '../components/draw/screen.jsx';
-import { useTelao } from '../components/draw/telao.jsx';
 import { OwnCard } from '../components/owncard.jsx';
 import { Players } from '../components/players.jsx';
 import { InviteSheet, useCards } from '../components/printed.jsx';
-import { cancelDraw } from '../components/shaker/actions.js';
-import { ConfirmButton } from '../components/ui.jsx';
-import { endDraw } from '../lib/draw.js';
 import { go } from '../lib/router.js';
 import { useUI } from '../lib/store.js';
 
 export default function Sorteio({ game, title, steps }) {
     const [inviting, setInviting] = React.useState(false);
-    const { button, telao } = useTelao('game', game);
     const cards = useCards(game);
     const scores = useScores(game, cards);
 
     // Redesenha quando alguém entra, sai ou marca um número
     useUI((s) => s.peers);
 
-    const end = () => {
-        cancelDraw();
-        endDraw('game');
-        go('regras');
-    };
-
-    const tabs = [
+    const panels = [
         {
             key: 'conferir',
             name: 'Conferir',
@@ -42,7 +31,7 @@ export default function Sorteio({ game, title, steps }) {
     ];
 
     if (game.via === 'online') {
-        tabs.push({
+        panels.push({
             key: 'jogadores',
             name: 'Jogadores',
             content: <Players game={game} />,
@@ -56,18 +45,16 @@ export default function Sorteio({ game, title, steps }) {
                 game={game}
                 title={title}
                 steps={steps}
-                tabs={tabs}
-                actions={
-                    <>
-                        {button}
-                        <button onClick={() => setInviting(true)}>
-                            Jogar pelo celular
-                        </button>
-                        <ConfirmButton label="Encerrar" onConfirm={end} />
-                    </>
-                }
+                panels={panels}
+                tools={[
+                    {
+                        icon: 'celular',
+                        label: 'Convidar',
+                        onClick: () => setInviting(true),
+                    },
+                ]}
+                onRules={() => go('regras')}
             />
-            {telao}
             {inviting && (
                 <InviteSheet game={game} onClose={() => setInviting(false)} />
             )}

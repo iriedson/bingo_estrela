@@ -32,7 +32,7 @@
     margin: 0;
 }
 
-.fit .mh > div:first-child:not(.bar) {
+.fit .mh > div:first-child {
     flex: 1 1 0;
     min-width: 0;
 }
@@ -41,17 +41,6 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-}
-
-.fit .mh .bar {
-    flex: 0 1 520px;
-    grid-auto-columns: minmax(max-content, 1fr);
-}
-
-@media (max-width: 1180px) {
-    .fit .mh:has(.steps) > div:first-child {
-        display: none;
-    }
 }
 
 .mesa {
@@ -67,7 +56,7 @@
 
 .mleft {
     display: grid;
-    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr);
     gap: 12px;
     min-height: 0;
     min-width: 0;
@@ -101,32 +90,22 @@
     font-size: 15px;
 }
 
-.ctl {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 8px;
-}
-
-.ctl > * {
-    padding-inline: 4px;
-    font-size: 14px;
-    white-space: nowrap;
-}
-
-.ctl .cta {
-    grid-column: 1/-1;
-    font-size: 26px;
-    min-height: 60px;
-}
-
-.ctl .cta:not(:disabled) {
+.drawb:not(:disabled) {
     box-shadow: 0 5px 0 color-mix(in srgb, var(--red) 70%, #000);
     margin-bottom: 5px;
 }
 
-.ctl .cta:active:not(:disabled) {
+.drawb:active:not(:disabled) {
     transform: translateY(4px);
     box-shadow: 0 1px 0 color-mix(in srgb, var(--red) 70%, #000);
+}
+
+.mleft.hand {
+    grid-template-rows: auto auto minmax(0, 1fr);
+}
+
+.draw.flat {
+    grid-template-columns: auto minmax(0, 1fr);
 }
 
 .mine {
@@ -158,7 +137,7 @@
     grid-auto-rows: minmax(0, 1fr);
 }
 
-.fit .board button {
+.fit .board .bl {
     min-height: 0;
 }
 
@@ -230,8 +209,11 @@
     place-items: center;
 }
 
-.chkcard .card {
+.mbody .chkcard .card {
     width: min(100cqw, 76cqh);
+}
+
+.chkcard .card {
     border-width: 2px;
     padding: 8px;
     box-shadow: none;
@@ -386,25 +368,29 @@
         width: 120px;
         height: 120px;
     }
-    .ctl .cta {
+    .drawb {
         min-height: 50px;
         font-size: 23px;
     }
 }
 
 @media (max-width: 899px) {
-    #root:has(.fit) .nav {
-        display: none;
+    #root:has(.fit) {
+        --top: 54px;
     }
     #root:has(.fit) .top .wrap {
-        padding-block: 9px;
+        padding-block: 7px;
+    }
+    #root:has(.fit) .nav a {
+        min-height: 36px;
+        padding-block: 6px;
     }
     .fit {
         gap: 8px;
         padding: 8px 14px;
         min-height: 480px;
     }
-    .fit .mh > div:first-child:not(.bar) {
+    .fit .mh > div:first-child {
         display: none;
     }
     .fit .steps {
@@ -416,12 +402,13 @@
     }
     .mesa {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto minmax(0, 1fr);
         gap: 8px;
     }
     .mleft {
-        grid-template-rows: auto auto;
         gap: 8px;
+    }
+    .fit .mh h1 {
+        font-size: 24px;
     }
     .mleft .draw {
         grid-template-columns: auto auto minmax(0, 1fr);
@@ -507,33 +494,26 @@
         min-height: 30px;
         width: 30px;
     }
-    .ctl {
-        grid-template-columns: 2fr 1.05fr 1.05fr;
-    }
-    .ctl > * {
-        font-size: 13.5px;
+    .drawb {
         min-height: 52px;
+        font-size: 24px;
     }
-    .ctl .cta {
-        grid-column: auto;
-        font-size: 21px;
-        min-height: 52px;
+    .draw.flat {
+        grid-template-columns: auto minmax(0, 1fr);
     }
-    .mtabs button {
-        font-size: 14px;
-        padding-inline: 2px;
+    .draw.flat .big {
+        grid-row: 1/4;
     }
-    .mright {
-        border: 0;
-        padding: 0;
-        gap: 8px;
+    .draw.flat .last > * {
+        grid-column: 2;
+        justify-self: start;
     }
     .fit .board {
         min-width: 0;
         grid-template-columns: 20px repeat(var(--per), minmax(0, 1fr));
         gap: 3px;
     }
-    .fit .board button {
+    .fit .board .bl {
         font-size: 12px;
         border-radius: 6px;
         border-width: 1px;
@@ -542,72 +522,61 @@
     .fit .board .h {
         font-size: 17px;
     }
-    .bar.more {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-auto-flow: row;
+}
+
+/* celulares baixos: o quadro fica com o espaço que sobrar */
+@media (max-width: 899px) and (max-height: 690px) {
+    .fit {
+        gap: 6px;
+        padding-block: 6px;
     }
-    .mbody {
-        gap: 8px;
+    .fit .steps button {
+        min-height: 32px;
     }
-    .mbody q {
-        font-size: 17px;
+    .mleft {
+        gap: 6px;
     }
-    .mbody .gnums {
-        min-height: 50px;
+    .mleft .draw {
+        padding: 6px 12px;
+        row-gap: 2px;
     }
-    .gcode {
-        min-height: 54px;
-        padding-block: 4px;
-    }
-    .gcode b {
-        font-size: 28px;
-    }
-    .mbody .chkcard {
-        min-height: 118px;
-    }
-    .mbody .verdict {
-        padding-block: 5px;
-    }
-    .t-minha .chkcard .card {
-        width: 100%;
-        height: 100%;
-        padding: 5px;
-    }
-    .t-minha .g {
-        grid-auto-rows: minmax(0, 1fr);
-        gap: 3px;
-        min-height: 0;
-        width: 100%;
-    }
-    .t-minha :is(.n, .fr) {
-        aspect-ratio: auto;
-        font-size: 18px;
-        min-height: 0;
-        border-radius: 8px;
-    }
-    .t-minha .L {
-        font-size: 16px;
-        padding: 0;
-        min-height: 0;
-        aspect-ratio: auto;
-    }
-    .t-minha .fr svg {
-        width: 22px;
-        height: 22px;
-    }
-    .t-minha .cf {
+    .mleft .draw:not(.flat) .prev {
         display: none;
     }
-    .t-minha .chkcard {
-        overflow: hidden;
+    .mleft .shaker {
+        width: 66px;
     }
-    .t-minha .n.m {
-        background: color-mix(in srgb, var(--c) 40%, #fff);
+    .mleft .big {
+        width: 76px;
+        height: 76px;
     }
-    .t-minha .n.sp {
-        background: #ffe08a;
+    .mleft .tipslot {
+        height: 28px;
     }
-    .t-minha .n.has {
-        font-size: 16px;
+    .drawb {
+        min-height: 46px;
+    }
+    .fit .tool {
+        min-height: 44px;
+        gap: 1px;
+        line-height: 1;
+    }
+    .fit .tool .icon {
+        width: 19px;
+        height: 19px;
+    }
+    .mleft .board .bl {
+        min-height: 16px;
+    }
+}
+
+@media (max-width: 340px) {
+    .fit .steps button {
+        gap: 5px;
+        padding-inline: 4px;
+        font-size: 13px;
+    }
+    .mleft .last .cnt {
+        font-size: 12px;
     }
 }

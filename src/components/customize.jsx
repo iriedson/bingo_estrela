@@ -41,7 +41,7 @@ export function CustomizeSheet({ cards, prefs, host, onClose }) {
 
     return (
         <Sheet
-            title="Personalizar"
+            title="Aparência da cartela"
             onClose={onClose}
             footer={<DoneButton onClick={onClose} />}
         >

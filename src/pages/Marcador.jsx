@@ -1,10 +1,12 @@
 import React from 'react';
 import { AddCardSheet, EditCardSheet } from '../components/addcard/addcard.jsx';
 import { CardStatus, MyCard } from '../components/mycard.jsx';
-import { ConfirmButton } from '../components/ui.jsx';
+import { Icon } from '../components/icons.jsx';
+import { ConfirmButton, TextIcon, Tile } from '../components/ui.jsx';
 import { canAddCard, openCard, removeCard } from '../lib/mycards.js';
 import { go } from '../lib/router.js';
 import { useApp } from '../lib/store.js';
+import Painel from './Painel.jsx';
 
 function openMarking(id) {
     openCard(id);
@@ -34,6 +36,30 @@ const HowTo = () => (
     </div>
 );
 
+function PanelLink() {
+    const { drawn, total } = useApp((s) => s.panel);
+
+    return (
+        <div className="tiles panellink">
+            <Tile
+                icon={
+                    <TextIcon>
+                        <Icon name="bolas" />
+                    </TextIcon>
+                }
+                label="Vai sortear com bolinhas de verdade?"
+                value="Painel de bolas"
+                sub={
+                    drawn.length
+                        ? `${drawn.length} de ${total} marcadas`
+                        : 'Marque os números que já saíram'
+                }
+                onClick={() => go('painel')}
+            />
+        </div>
+    );
+}
+
 function SavedCard({ card, prefs, onEdit }) {
     const open = () => openMarking(card.id);
 
@@ -60,7 +86,7 @@ function SavedCard({ card, prefs, onEdit }) {
     );
 }
 
-export default function Marcador() {
+function MyCards() {
     const { cards, prefs } = useApp((s) => s.marker);
     const [adding, setAdding] = React.useState(false);
     const [editing, setEditing] = React.useState(null);
@@ -83,6 +109,7 @@ export default function Marcador() {
                     </button>
                 </div>
             </div>
+            <PanelLink />
             {!cards.length && <HowTo />}
             <div className="mkgrid">
                 {cards.map((card) => (
@@ -103,4 +130,8 @@ export default function Marcador() {
             )}
         </main>
     );
+}
+
+export default function Marcador({ route }) {
+    return route === 'painel' ? <Painel /> : <MyCards />;
 }

@@ -9,7 +9,7 @@ Site para organizar e jogar bingo com a família e os amigos, no papel ou no cel
 - **Jogar bingo:** crie as cartelas, sorteie os números e confira quem ganhou, tudo no mesmo jogo.
 - **Sorteador:** para quem já tem as cartelas. Sorteia de 30 a 90 bolas, com painel, telão, histórico e os bordões do bingo.
 - **Gerador de cartelas:** crie cartelas diferentes para imprimir ou abrir no celular.
-- **Marcador:** guarde e marque no celular a sua cartela, de qualquer bingo. Ela entra por QR Code, por foto ou digitando os números.
+- **Marcador:** guarde e marque no celular a sua cartela, de qualquer bingo. Ela entra por QR Code, por foto ou digitando os números. Também tem um painel para anotar as bolas de quem sorteia com bolinhas de verdade.
 
 Além do bingo clássico, tem o **Bingo Estrela**: algumas bolas trazem uma missão, e quem cumpre ganha uma estrela para marcar o número que quiser.
 

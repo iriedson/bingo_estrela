@@ -1,7 +1,9 @@
 import React from 'react';
 import {
     CELLS,
+    EMOJIS,
     FONTS,
+    INKS,
     KINDS,
     LAYOUTS,
     MARKERS,
@@ -9,7 +11,7 @@ import {
     MODES,
     ORDERS,
     PAPERS,
-    SHAPES,
+    PIECES,
     STAR_EVERY,
     THEMES,
     TOTALS,
@@ -144,7 +146,7 @@ function cleanMarker(saved) {
 
     marker.prefs = { ...defaultPrefs(), ...marker.prefs };
     fixOptions(marker.prefs, {
-        stamp: [{ ...SHAPES, mix: 1 }, 'bola'],
+        stamp: [{ ...INKS, ...PIECES, ...EMOJIS, mix: 1 }, 'bola'],
         stampColor: [MARKERS, 'vermelho'],
         order: [ORDERS, 'original'],
         paper: [PAPERS, 'liso'],
@@ -153,6 +155,14 @@ function cleanMarker(saved) {
     });
 
     return marker;
+}
+
+function cleanPanel(saved) {
+    const panel = { total: 75, drawn: [], tips: false, ...saved };
+
+    fixOptions(panel, { total: [TOTALS, 75] });
+
+    return panel;
 }
 
 function load() {
@@ -170,6 +180,7 @@ function load() {
         draw: cleanGame(saved?.draw),
         maker: cleanGame(saved?.maker),
         marker: cleanMarker(saved?.marker),
+        panel: cleanPanel(saved?.panel),
     };
 }
 
@@ -182,7 +193,8 @@ function save(state) {
 }
 
 // Estado salvo no aparelho. game (jogo completo), draw (sorteador) e maker
-// (gerador de cartelas) têm o mesmo formato e são independentes.
+// (gerador de cartelas) têm o mesmo formato e são independentes. panel são as
+// bolas anotadas à mão no Marcador.
 export const app = createStore(load(), save);
 export const useApp = (select) => useStore(app, select);
 

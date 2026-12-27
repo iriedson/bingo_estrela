@@ -50,8 +50,13 @@
 }
 
 @media (max-width: 560px) {
-    .modepick {
+    .modepick .mopt {
         grid-template-columns: 1fr;
+        justify-items: center;
+        align-content: start;
+        gap: 8px;
+        padding-inline: 8px;
+        text-align: center;
     }
 }
 

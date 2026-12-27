@@ -1,0 +1,76 @@
+.toolbar {
+    container-type: inline-size;
+}
+
+.tools {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 8px;
+}
+
+.tool {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-inline: 6px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.icon {
+    display: block;
+    width: 22px;
+    height: 22px;
+    flex: none;
+}
+
+.tool > .icon {
+    color: var(--red);
+}
+
+.tool.yel > .icon {
+    color: inherit;
+}
+
+.tool i {
+    min-width: 20px;
+    padding: 3px 5px;
+    border-radius: 99px;
+    background: var(--red);
+    color: #fff;
+    font: 700 12px/1.1 Rubik;
+}
+
+.icn .icon {
+    width: 32px;
+    height: 32px;
+}
+
+@container (max-width: 860px) {
+    .tool {
+        flex-direction: column;
+        gap: 3px;
+        min-height: 52px;
+        padding: 4px 0;
+        font-size: 13px;
+    }
+    .tool i {
+        position: absolute;
+        top: 3px;
+        right: 3px;
+    }
+}
+
+@container (max-width: 560px) {
+    .tools {
+        grid-template-columns: repeat(var(--half), minmax(0, 1fr));
+        gap: 6px;
+    }
+    .tool {
+        font-size: clamp(9.5px, 3.1cqw, 11.5px);
+        letter-spacing: -0.01em;
+        white-space: normal;
+    }
+}

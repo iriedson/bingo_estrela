@@ -4,26 +4,27 @@ import { HelpButton } from '../components/help.jsx';
 import { CallBar, PlayerStatus, RecapBox } from '../components/live.jsx';
 import { CardStatus, MyCard } from '../components/mycard.jsx';
 import { PlayerModal } from '../components/notices.jsx';
-import { StampPicker } from '../components/stamps.jsx';
-import { StarStamp } from '../components/starstamp.jsx';
-import { ConfirmButton } from '../components/ui.jsx';
+import { Stamp, StampSheet } from '../components/stamps.jsx';
+import { StarTools } from '../components/starstamp.jsx';
+import { ConfirmSheet, Tool, Tools } from '../components/tools.jsx';
 import { cardKey } from '../lib/codes.js';
 import { cx } from '../lib/cx.js';
 import { pushPresence } from '../lib/live/player.js';
 import { online } from '../lib/live/room.js';
 import {
     cardsFrom,
-    freshMarks,
+    clearMarks,
     openCard,
     tapCard,
     updateCard,
 } from '../lib/mycards.js';
-import { THEMES } from '../lib/options.js';
+import { MARKERS, THEMES } from '../lib/options.js';
 import { go } from '../lib/router.js';
 import { useApp, useUI } from '../lib/store.js';
 
 const HOST_TIMEOUT = 20000;
 const ALL = 'todas';
+const COMMON_TOOLS = 3;
 
 const cardLabel = (card) => (card.game ? `Cartela ${card.game.no}` : card.name);
 
@@ -60,13 +61,16 @@ function CardTabs({ cards, open, onOpen }) {
     );
 }
 
-function PlayCard({ card, prefs, host, placing, onPlace, showAll }) {
+// children são os ícones que aparecem antes dos da estrela
+function PlayCard({ card, prefs, host, placing, onPlace, showAll, children }) {
     const { game } = card;
     const nstar = (host || game)?.nstar || 0;
     const earned = host ? host.stars[game.no] || 0 : card.earned;
     const available = Math.max(0, earned - card.placed.length);
     const isPlacing = placing && available > 0;
     const locked = !!host && !host.on;
+    const starTools = host ? 1 : 2;
+    const toolCount = (children ? COMMON_TOOLS : 0) + (nstar ? starTools : 0);
 
     const onTap = (v) => {
         const withStar = isPlacing && !card.placed.includes(v);
@@ -94,6 +98,22 @@ function PlayCard({ card, prefs, host, placing, onPlace, showAll }) {
                 showAll && card.cols > 6 && !prefs.side && 'wide',
             )}
         >
+            {toolCount > 0 && (
+                <Tools count={toolCount}>
+                    {children}
+                    {nstar > 0 && (
+                        <StarTools
+                            available={available}
+                            placing={isPlacing}
+                            onPlace={onPlace}
+                            disabled={locked}
+                            starKey={cardKey(card.cells)}
+                            earned={earned}
+                            onEarn={host ? null : onEarn}
+                        />
+                    )}
+                </Tools>
+            )}
             <div className="lockw">
                 <MyCard
                     card={card}
@@ -112,17 +132,6 @@ function PlayCard({ card, prefs, host, placing, onPlace, showAll }) {
             <div className="mst">
                 <CardStatus card={card} mode={host ? host.win : game?.mode} />
             </div>
-            {nstar > 0 && (
-                <StarStamp
-                    available={available}
-                    placing={isPlacing}
-                    onPlace={onPlace}
-                    disabled={locked}
-                    starKey={cardKey(card.cells)}
-                    earned={earned}
-                    onEarn={host ? null : onEarn}
-                />
-            )}
         </div>
     );
 }
@@ -159,7 +168,7 @@ export default function Marcar() {
     const { cards, prefs, open } = useApp((s) => s.marker);
     const game = useApp((s) => s.game);
     const [placing, setPlacing] = React.useState('');
-    const [customizing, setCustomizing] = React.useState(false);
+    const [sheet, setSheet] = React.useState('');
     const [shouting, setShouting] = React.useState(false);
     const showAll = open === ALL && cards.length > 1;
     const card = cards.find((c) => c.id === open) || cards[0];
@@ -178,6 +187,7 @@ export default function Marcar() {
         return null;
     }
 
+    const closeSheet = () => setSheet('');
     const isHosting = game.on && cardsFrom(shown, game).length > 0;
 
     const switchTo = (id) => {
@@ -187,11 +197,8 @@ export default function Marcar() {
     };
 
     const clear = () => {
-        shown.forEach(({ id }) =>
-            change(id, (c) => {
-                Object.assign(c, freshMarks());
-            }),
-        );
+        clearMarks(shown);
+        pushPresence();
         setPlacing('');
     };
 
@@ -208,6 +215,33 @@ export default function Marcar() {
         });
 
     const headerColor = showAll ? 'vermelho' : host?.theme || card.color;
+
+    const commonTools = (
+        <>
+            <Tool
+                icon={
+                    <span
+                        className="icon"
+                        style={{ color: MARKERS[prefs.stampColor] }}
+                    >
+                        <Stamp shape={prefs.stamp} />
+                    </span>
+                }
+                label="Carimbo"
+                onClick={() => setSheet('carimbo')}
+            />
+            <Tool
+                icon="personalizar"
+                label="Aparência"
+                onClick={() => setSheet('cartela')}
+            />
+            <Tool
+                icon="limpar"
+                label="Limpar"
+                onClick={() => setSheet('limpar')}
+            />
+        </>
+    );
 
     return (
         <>
@@ -247,6 +281,7 @@ export default function Marcar() {
                     />
                 )}
                 {host && <CallBar host={host} />}
+                {showAll && <Tools count={COMMON_TOOLS}>{commonTools}</Tools>}
                 <div className="mygrid">
                     {shown.map((c) => (
                         <PlayCard
@@ -257,20 +292,10 @@ export default function Marcar() {
                             showAll={showAll}
                             placing={placing === c.id}
                             onPlace={(on) => setPlacing(on ? c.id : '')}
-                        />
+                        >
+                            {!showAll && commonTools}
+                        </PlayCard>
                     ))}
-                </div>
-                <StampPicker
-                    shape={prefs.stamp}
-                    color={prefs.stampColor}
-                    onShape={(shape) => setPref('stamp', shape)}
-                    onColor={(color) => setPref('stampColor', color)}
-                />
-                <div className="bar two">
-                    <button onClick={() => setCustomizing(true)}>
-                        Personalizar
-                    </button>
-                    <ConfirmButton label="Limpar" onConfirm={clear} />
                 </div>
                 {host?.on && host.recap.on && (
                     <RecapBox card={card} host={host} onAsk={askRecap} />
@@ -287,13 +312,36 @@ export default function Marcar() {
                     </div>
                 )}
             </main>
-            {customizing && (
+            {sheet === 'carimbo' && (
+                <StampSheet
+                    shape={prefs.stamp}
+                    color={prefs.stampColor}
+                    onShape={(shape) => setPref('stamp', shape)}
+                    onColor={(color) => setPref('stampColor', color)}
+                    onClose={closeSheet}
+                />
+            )}
+            {sheet === 'cartela' && (
                 <CustomizeSheet
                     cards={shown}
                     prefs={prefs}
                     host={host}
-                    onClose={() => setCustomizing(false)}
+                    onClose={closeSheet}
                 />
+            )}
+            {sheet === 'limpar' && (
+                <ConfirmSheet
+                    title="Limpar marcas"
+                    action="Limpar"
+                    onConfirm={clear}
+                    onClose={closeSheet}
+                >
+                    <p>
+                        {showAll
+                            ? 'As marcas de todas as cartelas serão apagadas.'
+                            : 'Todas as marcas da cartela serão apagadas.'}
+                    </p>
+                </ConfirmSheet>
             )}
             {host && <PlayerModal onPlace={() => setPlacing(card.id)} />}
             {shouting && (

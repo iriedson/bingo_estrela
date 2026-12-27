@@ -22,24 +22,44 @@ export const MARKERS = {
     amarelo: '#eab308',
 };
 
-export const SHAPES = {
-    bola: 'Bolinha',
-    gato: 'Gatinho',
-    cachorro: 'Cachorrinho',
-    pata: 'Patinha',
-    coelho: 'Coelho',
-    urso: 'Ursinho',
-    cor: 'Coração',
-    flor: 'Flor',
-    trevo: 'Trevo',
-    sapo: 'Sapinho',
-    peixe: 'Peixe',
-    borboleta: 'Borboleta',
-    coroa: 'Coroa',
-    feijao: 'Feijão',
-    x: 'X',
+// Marcas da cartela. As de tinta e a ficha podem mudar de cor.
+export const INKS = {
+    bingo: 'Bingo',
+    bola: 'Redondo',
     anel: 'Anel',
+    x: 'X',
+    certo: 'Certo',
+    cor: 'Coração',
+    pata: 'Patinha',
 };
+
+export const PIECES = {
+    feijao: 'Feijão',
+    preto: 'Feijão preto',
+    milho: 'Milho',
+    ficha: 'Ficha',
+};
+
+export const EMOJIS = {
+    feliz: ['😄', 'Feliz'],
+    amor: ['😍', 'Apaixonado'],
+    oculos: ['😎', 'De óculos'],
+    festa: ['🎉', 'Festa'],
+    gato: ['🐱', 'Gatinho'],
+    cachorro: ['🐶', 'Cachorrinho'],
+    coelho: ['🐰', 'Coelho'],
+    urso: ['🐻', 'Ursinho'],
+    sapo: ['🐸', 'Sapinho'],
+    porco: ['🐷', 'Porquinho'],
+    peixe: ['🐟', 'Peixe'],
+    borboleta: ['🦋', 'Borboleta'],
+    flor: ['🌸', 'Flor'],
+    trevo: ['🍀', 'Trevo'],
+    coroa: ['👑', 'Coroa'],
+    foguinho: ['🔥', 'Foguinho'],
+};
+
+export const isColored = (stamp) => stamp in INKS || stamp === 'ficha';
 
 export const PAPERS = {
     liso: 'Liso',

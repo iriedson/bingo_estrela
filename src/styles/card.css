@@ -132,6 +132,10 @@
     animation: stampin 0.22s ease-out;
 }
 
+.n .stp.low {
+    inset: 14% 1% 0 13%;
+}
+
 .n .num {
     position: relative;
     color: #fff;
@@ -140,17 +144,32 @@
         0 0 calc(var(--u) * 1.2) rgba(0, 0, 0, 0.45);
 }
 
-.n .num.dk {
+.n .num:is(.dk, .mini) {
     color: #1b1414;
     text-shadow:
         0 0 calc(var(--u) * 0.6) #fff,
+        0 0 calc(var(--u) * 0.6) #fff,
         0 0 calc(var(--u) * 0.6) #fff;
+}
+
+.n .num.mini {
+    position: absolute;
+    left: 6%;
+    top: 5%;
+    font:
+        800 calc(var(--u) * var(--fs, 8.4) * 0.56) / 1 Rubik,
+        sans-serif;
 }
 
 .stamp {
     display: block;
     width: 100%;
     height: 100%;
+}
+
+/* falhas de tinta, como em carimbo de borracha */
+.stamp.ink {
+    mask: url('../assets/ink.svg') center / cover;
 }
 
 @keyframes stampin {
@@ -160,58 +179,21 @@
     }
 }
 
-.stamps {
-    display: grid;
-    gap: 10px;
-    justify-items: center;
-}
-
 .spick {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
     gap: 8px;
-    overflow-x: auto;
-    max-width: 100%;
-    padding: 2px;
-    scrollbar-width: thin;
 }
 
 .spick button {
-    flex: none;
-    width: 52px;
-    height: 52px;
-    padding: 5px;
+    aspect-ratio: 1;
+    padding: 6px;
     background: #fff;
 }
 
 .spick button[aria-pressed='true'] {
-    border-color: var(--ink);
-    box-shadow: 0 0 0 1px var(--ink);
-}
-
-.starbtn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-}
-
-.starbtn .stamp {
-    width: 24px;
-    height: 24px;
-    flex: none;
-}
-
-.starbtn b {
-    font: 400 20px/1 'Lilita One';
-}
-
-.starbtn:not(:disabled) {
-    border-color: #e2a400;
-}
-
-.starbtn.on {
-    background: var(--yel);
-    color: #2a1a00;
+    border-color: var(--red);
+    box-shadow: 0 0 0 2px var(--red);
 }
 
 button.n {

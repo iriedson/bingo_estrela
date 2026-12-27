@@ -102,7 +102,9 @@
     place-items: center;
 }
 
-.board button {
+.board .bl {
+    display: grid;
+    place-items: center;
     min-height: 36px;
     padding: 0;
     border-radius: 8px;
@@ -112,23 +114,23 @@
     color: var(--mut);
 }
 
-.board button.on {
+.board .bl.on {
     background: var(--red);
     border-color: var(--red);
     color: #fff;
 }
 
-.board button.new {
+.board .bl.new {
     background: var(--yel);
     border-color: var(--yel);
     color: #2a1a00;
 }
 
-.board button.s {
+.board .bl.s {
     border-style: dashed;
 }
 
-.board button.s.on {
+.board .bl.s.on {
     background: #ffe7a3;
     border: 1.5px solid #e2a400;
     color: #5a3a00;
@@ -139,7 +141,7 @@
     min-width: calc(40px + var(--per) * 40px);
 }
 
-.board.huge button {
+.board.huge .bl {
     min-height: min(6.2vh, 64px);
     font-size: clamp(16px, 2.4vw, 30px);
     border-width: 2px;

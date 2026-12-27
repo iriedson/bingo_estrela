@@ -5,7 +5,8 @@ import { letterOf } from '../../lib/cards.js';
 import { cx } from '../../lib/cx.js';
 import { BINGO } from '../../lib/options.js';
 import { app } from '../../lib/store.js';
-import { StarIcon } from '../ui.jsx';
+import { Tool } from '../tools.jsx';
+import { DoneButton, Sheet, StarIcon } from '../ui.jsx';
 
 export const ballName = (ball, total) =>
     isStar(ball) ? `★${-ball}` : `${letterOf(ball, total)}${ball}`;
@@ -57,7 +58,7 @@ export function BigBall({ ball, total }) {
     );
 }
 
-export function Board({ game, nstar, onToggle, huge }) {
+export function Board({ game, nstar = 0, onToggle, huge }) {
     const { drawn, total } = game;
     const perRow = total / 5;
     const last = drawn.at(-1);
@@ -65,20 +66,21 @@ export function Board({ game, nstar, onToggle, huge }) {
     const renderBall = (ball) => {
         const isDrawn = drawn.includes(ball);
 
+        const Tag = onToggle ? 'button' : 'span';
+
         return (
-            <button
+            <Tag
                 key={ball}
                 className={cx(
+                    'bl',
                     isStar(ball) && 's',
                     isDrawn && (ball === last ? 'new' : 'on'),
                 )}
-                aria-pressed={isDrawn}
-                aria-label={isStar(ball) ? `Bola estrela ${-ball}` : undefined}
-                onClick={() => onToggle?.(ball)}
-                tabIndex={onToggle ? 0 : -1}
+                aria-pressed={onToggle && isDrawn}
+                onClick={onToggle && (() => onToggle(ball))}
             >
                 {Math.abs(ball)}
-            </button>
+            </Tag>
         );
     };
 
@@ -115,11 +117,20 @@ export function Board({ game, nstar, onToggle, huge }) {
     );
 }
 
-// O espaço do bordão existe até com as dicas desligadas, para nada mudar de
-// lugar durante o sorteio
+export const toggleTips = (slot) =>
+    app.update((s) => {
+        s[slot].tips = !s[slot].tips;
+    });
+
+// Com as dicas ligadas, o espaço do bordão existe até sem bordão, para nada
+// mudar de lugar durante o sorteio
 export function CallTip({ game }) {
+    if (!game.tips) {
+        return null;
+    }
+
     const ball = game.drawn.at(-1);
-    const calls = game.tips ? callsOf(ball, game.total) : [];
+    const calls = callsOf(ball, game.total);
 
     return (
         <div className="tipslot">
@@ -134,19 +145,42 @@ export function CallTip({ game }) {
     );
 }
 
-export function TipsButton({ slot, game }) {
-    const toggleTips = () =>
-        app.update((s) => {
-            s[slot].tips = !s[slot].tips;
-        });
+export const TipsTool = ({ slot, game }) => (
+    <Tool
+        icon="dicas"
+        label="Dicas"
+        on={game.tips}
+        aria-pressed={game.tips}
+        onClick={() => toggleTips(slot)}
+    />
+);
 
+export function HistorySheet({ game, onClose }) {
     return (
-        <button
-            aria-pressed={game.tips}
-            className={cx(game.tips && 'yel')}
-            onClick={toggleTips}
+        <Sheet
+            title="Histórico"
+            onClose={onClose}
+            footer={<DoneButton onClick={onClose} />}
         >
-            Dicas
-        </button>
+            {game.drawn.length ? (
+                <ol className="hist">
+                    {game.drawn.map((ball, i) => (
+                        <li key={ball} className={cx(isStar(ball) && 's')}>
+                            <small>{i + 1}º</small>
+                            <b>{ballName(ball, game.total)}</b>
+                        </li>
+                    ))}
+                </ol>
+            ) : (
+                <p>Nenhuma bola saiu ainda.</p>
+            )}
+        </Sheet>
     );
 }
+
+export const previousBalls = ({ drawn, total }) =>
+    drawn
+        .slice(-6, -1)
+        .reverse()
+        .map((ball) => ballName(ball, total))
+        .join(', ');

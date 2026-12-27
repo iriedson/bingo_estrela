@@ -2,6 +2,7 @@ import { app, toast } from './store.js';
 import { isStar, newGame, pool } from './balls.js';
 import { nextAt } from './auto.js';
 import { afterGameChange } from './live/host.js';
+import { cardsFrom, clearMarks } from './mycards.js';
 
 // slot diz qual sorteio muda: 'game' (jogo completo) ou 'draw' (sorteador)
 function change(slot, fn) {
@@ -19,11 +20,6 @@ function addBall(game, ball) {
         game.callAt = Date.now();
         game.callId++;
     }
-}
-
-function forgetStar(game, ball) {
-    delete game.awards[ball];
-    delete game.shown[ball];
 }
 
 export function drawBall(slot) {
@@ -51,30 +47,6 @@ export function drawBall(slot) {
     });
 }
 
-export const undoBall = (slot) =>
-    change(slot, (g) => {
-        forgetStar(g, g.drawn.pop());
-        g.callAt = 0;
-    });
-
-export const toggleBall = (slot, ball) =>
-    change(slot, (g) => {
-        const i = g.drawn.indexOf(ball);
-
-        if (i < 0) {
-            addBall(g, ball);
-
-            return;
-        }
-
-        g.drawn.splice(i, 1);
-        forgetStar(g, ball);
-
-        if (i === g.drawn.length) {
-            g.callAt = 0;
-        }
-    });
-
 export const startDraw = (slot) =>
     change(slot, (g) => {
         g.stars = g.stars.filter((star) => star.q.trim());
@@ -82,19 +54,32 @@ export const startDraw = (slot) =>
         g.win = g.mode;
     });
 
+const clearDraw = (game) =>
+    Object.assign(game, newGame(), {
+        auto: false,
+        callAt: 0,
+        alerted: {},
+        recapUsed: 0,
+        recapRound: game.recapRound + 1,
+        recap: null,
+    });
+
 export const endDraw = (slot) =>
     change(slot, (g) => {
-        Object.assign(g, newGame(), {
-            on: false,
-            auto: false,
-            callAt: 0,
-            roster: {},
-            alerted: {},
-            recapUsed: 0,
-            recapRound: g.recapRound + 1,
-            recap: null,
-        });
+        clearDraw(g);
+        g.on = false;
+        g.roster = {};
     });
+
+// Recomeça com as mesmas regras. No jogo completo, limpa também as cartelas
+// que quem sorteia está marcando.
+export function restartDraw(slot) {
+    change(slot, clearDraw);
+
+    if (slot === 'game') {
+        clearMarks(cardsFrom(app.get().marker.cards, app.get().game));
+    }
+}
 
 export function toggleAuto(slot) {
     nextAt[slot] = 0;

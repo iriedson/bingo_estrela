@@ -4,7 +4,7 @@ import { toggleAuto } from '../../lib/draw.js';
 import { useApp } from '../../lib/store.js';
 import { shakeAndDraw } from '../shaker/actions.js';
 import { Shaker } from '../shaker/shaker.jsx';
-import { BigBall, Board, CallTip, TipsButton, drawnSummary } from './board.jsx';
+import { BigBall, Board, CallTip, drawnSummary, toggleTips } from './board.jsx';
 
 // Nem todo aparelho permite tela cheia. Sem ela, o telão ocupa a página.
 const enterFullscreen = () =>
@@ -16,12 +16,10 @@ const leaveFullscreen = () => {
     }
 };
 
-// Devolve o botão e a janela separados: o botão pode ficar em uma aba que se
-// esconde durante o sorteio
-export function useTelao(slot, game) {
-    const [open, setOpen] = React.useState(false);
+export function useTelao() {
+    const [isOpen, setOpen] = React.useState(false);
 
-    const show = () => {
+    const open = () => {
         setOpen(true);
         enterFullscreen();
     };
@@ -31,15 +29,63 @@ export function useTelao(slot, game) {
         leaveFullscreen();
     }, []);
 
-    return {
-        button: <button onClick={show}>Abrir telão</button>,
-        telao: open && <Telao slot={slot} game={game} onClose={close} />,
-    };
+    return { isOpen, open, close };
 }
 
-function Telao({ slot, game, onClose }) {
+// slot é o jogo que está no telão: 'game', 'draw' ou 'panel'
+export function Telao({
+    slot,
+    game,
+    nstar,
+    controls,
+    side,
+    onToggle,
+    onClose,
+}) {
+    React.useEffect(() => {
+        const onKey = (e) => {
+            if (e.key === 'Escape') {
+                onClose();
+            }
+        };
+
+        document.addEventListener('keydown', onKey);
+
+        return () => document.removeEventListener('keydown', onKey);
+    }, [onClose]);
+
+    return (
+        <div className="telao" role="dialog" aria-label="Telão do sorteio">
+            <div className="tt">
+                <h2>{drawnSummary(game, nstar).join(' · ')}</h2>
+                <div className="bar">
+                    {controls}
+                    <button
+                        aria-pressed={game.tips}
+                        className={game.tips ? 'yel' : ''}
+                        onClick={() => toggleTips(slot)}
+                    >
+                        Dicas
+                    </button>
+                    <button onClick={onClose}>Sair</button>
+                </div>
+            </div>
+            <div className="body">
+                <div className="side">
+                    {side}
+                    <BigBall ball={game.drawn.at(-1)} total={game.total} />
+                </div>
+                <div className="box">
+                    <Board game={game} nstar={nstar} onToggle={onToggle} huge />
+                    <CallTip game={game} />
+                </div>
+            </div>
+        </div>
+    );
+}
+
+export function DrawTelao({ slot, game, onClose }) {
     const look = useApp((s) => s.look);
-    const nstar = starCount(game);
     const left = ballsLeft(game.drawn, game);
 
     const draw = React.useCallback(() => {
@@ -50,10 +96,6 @@ function Telao({ slot, game, onClose }) {
 
     React.useEffect(() => {
         const onKey = (e) => {
-            if (e.key === 'Escape') {
-                onClose();
-            }
-
             if (e.key === ' ' || e.key === 'Enter') {
                 e.preventDefault();
 
@@ -66,38 +108,32 @@ function Telao({ slot, game, onClose }) {
         document.addEventListener('keydown', onKey);
 
         return () => document.removeEventListener('keydown', onKey);
-    }, [onClose, draw]);
+    }, [draw]);
 
     return (
-        <div className="telao" role="dialog" aria-label="Telão do sorteio">
-            <div className="tt">
-                <h2>{drawnSummary(game, nstar).join(' · ')}</h2>
-                <div className="bar">
+        <Telao
+            slot={slot}
+            game={game}
+            nstar={starCount(game)}
+            onClose={onClose}
+            controls={
+                <>
                     <button className="yel" disabled={!left} onClick={draw}>
                         Sortear bola
                     </button>
                     <button onClick={() => toggleAuto(slot)}>
                         {game.auto ? 'Pausar' : 'Automático'}
                     </button>
-                    <TipsButton slot={slot} game={game} />
-                    <button onClick={onClose}>Sair</button>
-                </div>
-            </div>
-            <div className="body">
-                <div className="side">
-                    <Shaker
-                        look={look}
-                        left={left}
-                        total={game.total}
-                        onDraw={draw}
-                    />
-                    <BigBall ball={game.drawn.at(-1)} total={game.total} />
-                </div>
-                <div className="box">
-                    <Board game={game} nstar={nstar} huge />
-                    <CallTip game={game} />
-                </div>
-            </div>
-        </div>
+                </>
+            }
+            side={
+                <Shaker
+                    look={look}
+                    left={left}
+                    total={game.total}
+                    onDraw={draw}
+                />
+            }
+        />
     );
 }

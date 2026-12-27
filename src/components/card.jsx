@@ -13,9 +13,7 @@ function Cell({ value, letter, state, stamp, onTap }) {
     const [kind] = state.split(' ');
 
     const body = stamp ? (
-        <Stamped shape={stamp[0]} color={MARKERS[stamp[1]]}>
-            {value}
-        </Stamped>
+        <Stamped shape={stamp[0]} color={MARKERS[stamp[1]]} value={value} />
     ) : (
         value
     );
