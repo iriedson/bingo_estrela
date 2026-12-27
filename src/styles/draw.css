@@ -22,8 +22,9 @@
 }
 
 .big {
-    width: 140px;
-    height: 140px;
+    --ball: 140px;
+    width: var(--ball);
+    height: var(--ball);
     border-radius: 50%;
     display: grid;
     place-items: center;
@@ -38,12 +39,12 @@
 
 .big b {
     display: block;
-    font: 400 36px/1 'Lilita One';
+    font: 400 calc(var(--ball) * 0.27) / 1 'Lilita One';
     color: var(--red);
 }
 
 .big span {
-    font: 800 50px/1 Rubik;
+    font: 800 calc(var(--ball) * 0.42) / 1 Rubik;
 }
 
 .big.st {
@@ -51,15 +52,15 @@
 }
 
 .big.st svg {
-    width: 58px;
-    height: 58px;
+    width: calc(var(--ball) * 0.42);
+    height: calc(var(--ball) * 0.42);
     fill: var(--red);
     display: block;
     margin: 0 auto;
 }
 
 .big.st span {
-    font: 400 22px/1 'Lilita One';
+    font: 400 calc(var(--ball) * 0.24) / 1 'Lilita One';
     color: #5a3a00;
 }
 

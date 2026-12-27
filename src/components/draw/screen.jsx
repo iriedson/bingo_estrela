@@ -262,7 +262,7 @@ function AutoSheet({ slot, game, onClose }) {
         >
             <Field as="div" label="Uma bola a cada">
                 <Segmented
-                    options={INTERVALS.map((n) => [n, `${n} segundos`])}
+                    options={INTERVALS.map((n) => [n, `${n} s`])}
                     value={game.every}
                     onChange={(seconds) => setEvery(slot, seconds)}
                 />
@@ -280,7 +280,6 @@ export function DrawScreen({
     steps,
     panels = [],
     tools = [],
-    onRules,
     onFinish,
 }) {
     const wide = useMediaQuery('(min-width:900px)');
@@ -308,6 +307,7 @@ export function DrawScreen({
     const end = () => {
         cancelDraw();
         endDraw(slot);
+        onFinish?.();
     };
 
     const allPanels = [...panels];
@@ -346,11 +346,6 @@ export function DrawScreen({
                     {...END_TEXTS[slot]}
                     onRestart={restart}
                     onEnd={end}
-                    onRules={onRules}
-                    onFinish={() => {
-                        end();
-                        onFinish?.();
-                    }}
                 />
             </div>
             <div className={cx('mesa', !hasTabs && 'one')}>

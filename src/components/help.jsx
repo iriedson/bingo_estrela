@@ -22,7 +22,7 @@ const TOPICS = [
         'Sorteador',
         [
             'Escolha o tipo de bingo e toque em Começar sorteio. As ' +
-                'regras ficam travadas até você tocar em Recomeçar.',
+                'regras ficam travadas até você tocar em Encerrar.',
             'Toque em Sortear bola ou arraste o globo ou o saco para ' +
                 'chacoalhar. No automático, as bolas saem sozinhas.',
             'Em Automático, escolha de quantos em quantos segundos sai uma ' +

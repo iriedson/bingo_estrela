@@ -17,7 +17,6 @@ const RunningDraw = ({ draw }) => (
     <DrawScreen
         slot="draw"
         game={draw}
-        onRules={() => window.scrollTo({ top: 0 })}
         title={
             <div>
                 <h1>Sorteador</h1>

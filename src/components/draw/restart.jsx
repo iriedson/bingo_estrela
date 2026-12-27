@@ -1,75 +1,21 @@
 import React from 'react';
 import { Icon } from '../icons.jsx';
 import { ConfirmSheet } from '../tools.jsx';
-import { OptionButton, Sheet, TextIcon } from '../ui.jsx';
 
-const CHOICES = {
-    again: ['novo', 'Começar de novo', 'Com as mesmas regras'],
-    rules: ['conferir', 'Mudar as regras', 'Volta para as escolhas do início'],
-};
-
-function Restart({ text, onRestart, onRules }) {
+// Botão que só age depois da confirmação
+function AskButton({ action, title, text, onConfirm, children, ...props }) {
     const [open, setOpen] = React.useState(false);
-
-    const choice = (key, run) => {
-        const [icon, title, sub] = CHOICES[key];
-
-        return (
-            <OptionButton
-                icon={
-                    <TextIcon>
-                        <Icon name={icon} />
-                    </TextIcon>
-                }
-                title={title}
-                sub={sub}
-                onClick={() => {
-                    setOpen(false);
-                    run();
-                }}
-            />
-        );
-    };
 
     return (
         <>
-            <button
-                className="again"
-                aria-label="Recomeçar"
-                title="Recomeçar"
-                onClick={() => setOpen(true)}
-            >
-                <Icon name="novo" />
-                <span>Recomeçar</span>
+            <button {...props} onClick={() => setOpen(true)}>
+                {children || action}
             </button>
             {open && (
-                <Sheet
-                    title="Recomeçar?"
-                    onClose={() => setOpen(false)}
-                    footer={
-                        <button onClick={() => setOpen(false)}>Cancelar</button>
-                    }
-                >
-                    <p>{text}</p>
-                    {choice('again', onRestart)}
-                    {choice('rules', onRules)}
-                </Sheet>
-            )}
-        </>
-    );
-}
-
-function Finish({ text, onFinish }) {
-    const [open, setOpen] = React.useState(false);
-
-    return (
-        <>
-            <button onClick={() => setOpen(true)}>Encerrar</button>
-            {open && (
                 <ConfirmSheet
-                    title="Encerrar o bingo?"
-                    action="Encerrar"
-                    onConfirm={onFinish}
+                    title={title}
+                    action={action}
+                    onConfirm={onConfirm}
                     onClose={() => setOpen(false)}
                 >
                     <p>{text}</p>
@@ -80,23 +26,24 @@ function Finish({ text, onFinish }) {
 }
 
 // Ficam no topo da página, longe do botão de sortear
-export const EndButtons = ({
-    restartText,
-    endText,
-    onRestart,
-    onEnd,
-    onRules,
-    onFinish = onEnd,
-}) => (
+export const EndButtons = ({ restartText, endText, onRestart, onEnd }) => (
     <div className="ends">
-        <Restart
+        <AskButton
+            className="again"
+            aria-label="Recomeçar"
+            action="Recomeçar"
+            title="Recomeçar o bingo?"
             text={restartText}
-            onRestart={onRestart}
-            onRules={() => {
-                onEnd();
-                onRules?.();
-            }}
+            onConfirm={onRestart}
+        >
+            <Icon name="novo" />
+            <span>Recomeçar</span>
+        </AskButton>
+        <AskButton
+            action="Encerrar"
+            title="Encerrar o bingo?"
+            text={endText}
+            onConfirm={onEnd}
         />
-        <Finish text={endText} onFinish={onFinish} />
     </div>
 );

@@ -277,13 +277,15 @@ export default function Marcar({ route }) {
                             ←
                         </button>
                     )}
-                    <h1>{showAll ? 'Minhas cartelas' : cardLabel(card)}</h1>
+                    <h1>{showAll ? 'Cartelas' : cardLabel(card)}</h1>
                     {isHosting && (
                         <button
                             className="pill plain"
                             onClick={() => go('sorteio')}
                         >
-                            Voltar ao sorteio
+                            <span>
+                                Voltar <span>ao sorteio</span>
+                            </span>
                         </button>
                     )}
                     {online && !showAll && card.game && (

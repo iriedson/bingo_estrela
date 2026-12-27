@@ -67,10 +67,7 @@ function statusText({ closed, toLine, toFull }, mode) {
 
     const line = missingText(toLine);
 
-    return [
-        'no',
-        mode ? line : `${line} para uma linha · ${toFull} para a cheia`,
-    ];
+    return ['no', mode ? line : `${line} na linha · ${toFull} na cheia`];
 }
 
 export function CardStatus({ card, mode }) {

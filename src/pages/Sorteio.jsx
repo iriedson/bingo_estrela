@@ -53,7 +53,6 @@ export default function Sorteio({ game, title, steps }) {
                         onClick: () => setInviting(true),
                     },
                 ]}
-                onRules={() => go('regras')}
                 onFinish={() => go('')}
             />
             {inviting && (

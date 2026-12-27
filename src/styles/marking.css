@@ -219,3 +219,34 @@
     min-height: 40px;
     padding-inline: 12px;
 }
+
+@media (max-width: 340px) {
+    .seg button {
+        padding-inline: 2px;
+        font-size: 12.5px;
+    }
+    .steps button {
+        gap: 4px;
+        padding-inline: 2px;
+        font-size: 13px;
+    }
+    .steps i {
+        width: 20px;
+        height: 20px;
+        line-height: 20px;
+        font-size: 12px;
+    }
+    .tool,
+    .mleft .toolbar .tool,
+    .spick.mixes button {
+        letter-spacing: -0.05em;
+    }
+    .spick.mixes button {
+        padding-inline: 3px;
+        font-size: 11px;
+    }
+    .telao .bar > button {
+        padding-inline: 4px;
+        font-size: 14px;
+    }
+}
