@@ -54,6 +54,7 @@ export default function Sorteio({ game, title, steps }) {
                     },
                 ]}
                 onRules={() => go('regras')}
+                onFinish={() => go('')}
             />
             {inviting && (
                 <InviteSheet game={game} onClose={() => setInviting(false)} />

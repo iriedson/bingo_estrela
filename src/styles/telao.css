@@ -44,16 +44,22 @@
 }
 
 .telao .big {
-    width: var(--size);
-    height: var(--size);
+    --ball: var(--size);
+    width: var(--ball);
+    height: var(--ball);
+}
+
+/* do tamanho da esfera do globo, que não ocupa o desenho inteiro */
+.telao .shaker + .big {
+    --ball: calc(var(--size) * 0.78);
 }
 
 .telao .big b {
-    font-size: calc(var(--size) * 0.26);
+    font-size: calc(var(--ball) * 0.27);
 }
 
 .telao .big span {
-    font-size: calc(var(--size) * 0.4);
+    font-size: calc(var(--ball) * 0.44);
 }
 
 .telao .drawb {

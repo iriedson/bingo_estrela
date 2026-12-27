@@ -236,6 +236,7 @@ export function DrawScreen({
     panels = [],
     tools = [],
     onRules,
+    onFinish,
 }) {
     const wide = useMediaQuery('(min-width:900px)');
     const countdown = useCountdown(slot, game);
@@ -295,6 +296,10 @@ export function DrawScreen({
                     onRestart={restart}
                     onEnd={end}
                     onRules={onRules}
+                    onFinish={() => {
+                        end();
+                        onFinish?.();
+                    }}
                 />
             </div>
             <div className={cx('mesa', !hasTabs && 'one')}>

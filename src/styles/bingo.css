@@ -261,11 +261,32 @@ ul.win li button {
     display: block;
 }
 
-@media (min-width: 600px) {
-    .ow .tiles > :only-child {
-        grid-column: 1/-1;
-    }
-    .ow .tiles {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+/* configurações em lista, para não parecerem opções como o tipo de bingo */
+.ow .tiles {
+    grid-template-columns: 1fr;
+    gap: 0;
+    border: 2px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.ow .tile {
+    min-height: 60px;
+    padding: 6px 16px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+}
+
+.ow .tile + .tile {
+    border-top: 2px solid var(--line);
+}
+
+.ow .tile:hover {
+    background: var(--panel);
+}
+
+.ow .tile .ic {
+    width: 44px;
+    height: 44px;
 }

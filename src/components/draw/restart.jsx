@@ -1,5 +1,4 @@
 import React from 'react';
-import { go } from '../../lib/router.js';
 import { Icon } from '../icons.jsx';
 import { ConfirmSheet } from '../tools.jsx';
 import { OptionButton, Sheet, TextIcon } from '../ui.jsx';
@@ -60,13 +59,8 @@ function Restart({ text, onRestart, onRules }) {
     );
 }
 
-function Finish({ text, onEnd }) {
+function Finish({ text, onFinish }) {
     const [open, setOpen] = React.useState(false);
-
-    const finish = () => {
-        onEnd();
-        go('');
-    };
 
     return (
         <>
@@ -75,7 +69,7 @@ function Finish({ text, onEnd }) {
                 <ConfirmSheet
                     title="Encerrar o bingo?"
                     action="Encerrar"
-                    onConfirm={finish}
+                    onConfirm={onFinish}
                     onClose={() => setOpen(false)}
                 >
                     <p>{text}</p>
@@ -85,14 +79,14 @@ function Finish({ text, onEnd }) {
     );
 }
 
-// Ficam no topo da página, longe do botão de sortear. Mudar as regras também
-// encerra, mas continua na mesma página.
+// Ficam no topo da página, longe do botão de sortear
 export const EndButtons = ({
     restartText,
     endText,
     onRestart,
     onEnd,
     onRules,
+    onFinish = onEnd,
 }) => (
     <div className="ends">
         <Restart
@@ -103,6 +97,6 @@ export const EndButtons = ({
                 onRules?.();
             }}
         />
-        <Finish text={endText} onEnd={onEnd} />
+        <Finish text={endText} onFinish={onFinish} />
     </div>
 );
